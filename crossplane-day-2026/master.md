@@ -24,7 +24,8 @@ layout: about
 
 # Simon Bein
 
-Senior Software Engineer @ Kubermatic<br>
+Senior Software Engineer @ Kubermatic
+
 kcp maintainer | Cloud Native Frankfurt Co-Organizer
 
 - [github.com/SimonTheLeg](https://github.com/SimonTheLeg)
@@ -32,6 +33,11 @@ kcp maintainer | Cloud Native Frankfurt Co-Organizer
 - [twitch.tv/simonbuilds](https://twitch.tv/simonbuilds)
 
 Talk to me about Cocktails, Bicycles, and Mechanical Keyboards
+
+---
+layout: funding
+title: Funding
+---
 
 ---
 layout: statement

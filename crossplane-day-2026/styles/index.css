@@ -4,7 +4,7 @@
  */
 
 :root {
-  /* Palette */
+  /* Template colours (slide chrome, headings, text) */
   --deck-navy: #273a57; /* headings */
   --deck-text: #32363d; /* body copy */
   --deck-link: #58a8cc;
@@ -13,6 +13,9 @@
   --deck-green: #badd99; /* gradient start */
   --deck-code-inline: #188038;
   --deck-code-bg: #1f1f1f;
+
+  /* The colour palette for diagrams and highlights (blue, green, cyan, ...)
+     lives in uno.config.ts. */
 
   /* Type */
   --deck-font-heading: 'Ubuntu', 'Roboto', ui-sans-serif, system-ui, sans-serif;
@@ -257,38 +260,80 @@
 /* ------------------------------------------------- centred content -- */
 
 /*
- * `valign: center` on a default slide: the title (and subtitle) stay at the
- * top, everything below is centred on the slide's height. The heading and an
- * invisible spacer at the bottom take equal shares of the free space; the
- * spacer's margin makes up for whatever sits above the stretching heading.
+ * Default slides: the title (and subtitle) stay at the top, everything below
+ * is centred in the space that is left under them. Two invisible spacers, one
+ * between the heading and the content and one at the bottom, share the free
+ * space equally.
+ *
+ * A slide with more content than fits simply fills up from the title
+ * downwards, exactly as a top-aligned slide would.
+ *
+ * `valign: top` in the frontmatter turns centring off for a slide and puts the
+ * content directly under the title.
  */
-.slidev-layout.default.valign-center {
+.slidev-layout.default:not(.valign-top) {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center; /* "safe": never push the title off the top */
 }
 
-.slidev-layout.default.valign-center > h1:not(:has(+ h2)),
-.slidev-layout.default.valign-center > h1 + h2 {
-  flex: 1 1 0;
-}
-
-.slidev-layout.default.valign-center:has(> h1)::after {
+.slidev-layout.default:not(.valign-top):has(> h1)::before,
+.slidev-layout.default:not(.valign-top):has(> h1)::after {
   content: '';
   flex: 1 1 0;
-  margin-top: 22px; /* the title's bottom margin */
 }
 
-/* With a subtitle: one title line + the subtitle's margins. */
-.slidev-layout.default.valign-center:has(> h1 + h2)::after {
-  margin-top: calc(var(--deck-size-title) * 1.2 + 24px);
+/* `order` moves the top spacer from the very start to just below the heading. */
+.slidev-layout.default:not(.valign-top) > h1 {
+  order: -3;
+}
+
+.slidev-layout.default:not(.valign-top) > h1 + h2 {
+  order: -2;
+}
+
+.slidev-layout.default:not(.valign-top)::before {
+  order: -1;
+}
+
+/* Mirrors the heading's bottom margin, so the gaps above and below match. */
+.slidev-layout.default:not(.valign-top):has(> h1)::after {
+  margin-top: 22px;
+}
+
+/*
+ * Margins between the items of a flex column add up instead of collapsing as
+ * they do in normal text flow. The rules below give back the usual spacing:
+ * between two blocks only the larger of the two touching margins is kept.
+ */
+
+/* The title's own bottom margin is the gap to the first block ... */
+.slidev-layout.default:not(.valign-top) > h1 + :is(p, ul, ol, h3, h4, blockquote),
+.slidev-layout.default:not(.valign-top) > h1 + h2 + :is(p, ul, ol, h3, h4, blockquote) {
+  margin-top: 0;
+}
+
+/* ... text blocks are spaced by the bottom margin of the block above ... */
+.slidev-layout.default:not(.valign-top) > :is(h2, h3, h4, p, ul, ol, blockquote) + :is(p, ul, ol):not(.takeaway) {
+  margin-top: 0;
+}
+
+/* ... unless the block below asks for more room than that. */
+.slidev-layout.default:not(.valign-top) > :is(p, ul, ol, blockquote):has(+ :is(h2, h3, h4, blockquote, .takeaway)) {
+  margin-bottom: 0;
+}
+
+/* The last block (ignoring the fine print) ends flush, so the content's
+   visible edges are what gets centred. */
+.slidev-layout.default:not(.valign-top) > :nth-last-child(1 of :not(.deck-fineprint)):is(p, ul, ol, blockquote) {
+  margin-bottom: 0;
 }
 
 /* ------------------------------------------------------------ diagrams -- */
 
 /*
  * Building blocks for flexbox diagrams (see the "Diagram Slide" example in
- * slides.md). Layout itself is done with UnoCSS utilities in the markdown.
+ * example.md). Layout itself is done with UnoCSS utilities in the markdown.
  */
 
 /* A grey box, e.g. a component in an architecture overview. */

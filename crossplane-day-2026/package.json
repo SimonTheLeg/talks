@@ -18,7 +18,8 @@
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",
-    "export": "slidev export"
+    "export": "slidev export",
+    "example": "slidev example.md --open"
   },
   "private": true
 }

@@ -35,6 +35,11 @@ kcp maintainer | Cloud Native Frankfurt Co-Organizer
 Talk to me about Cocktails, Bicycles, and Mechanical Keyboards
 
 ---
+layout: funding
+title: Funding
+---
+
+---
 layout: statement
 ---
 

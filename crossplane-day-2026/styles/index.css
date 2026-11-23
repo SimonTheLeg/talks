@@ -1,0 +1,528 @@
+/*
+ * Deck styling, ported from the kcp Google Slides template.
+ * Canvas is Slidev's default 980 x 552 px (16:9); 1pt in the original = 1.36px here.
+ */
+
+:root {
+  /* Palette */
+  --deck-navy: #273a57; /* headings */
+  --deck-text: #32363d; /* body copy */
+  --deck-link: #58a8cc;
+  --deck-blue: #4d73ae; /* gradient end, photo ring */
+  --deck-sky: #c0e4f4; /* gradient middle */
+  --deck-green: #badd99; /* gradient start */
+  --deck-code-inline: #188038;
+  --deck-code-bg: #1f1f1f;
+
+  /* Type */
+  --deck-font-heading: 'Ubuntu', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --deck-font-body: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --deck-font-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --deck-size-body: 22px;
+  --deck-size-title: 38px;
+  --deck-size-subtitle: 27px;
+
+  /* Slide padding */
+  --deck-pad-x: 43px;
+  --deck-pad-top: 56px;
+  --deck-pad-bottom: 58px;
+
+  /* Slidev hooks */
+  --slidev-theme-primary: var(--deck-blue);
+  --slidev-code-background: var(--deck-code-bg);
+  --slidev-code-foreground: #d4d4d4;
+  --slidev-code-font-family: var(--deck-font-mono);
+  --slidev-code-font-size: 14px;
+  --slidev-code-line-height: 1.7;
+  --slidev-code-padding: 14px 18px;
+  --slidev-code-radius: 0;
+  --slidev-code-margin: 16px 0;
+}
+
+/* ---------------------------------------------------------------- base -- */
+
+.slidev-layout {
+  position: relative;
+  padding: var(--deck-pad-top) var(--deck-pad-x) var(--deck-pad-bottom);
+  background: #fff;
+  color: var(--deck-text);
+  font-family: var(--deck-font-body);
+  font-weight: 300;
+  font-size: var(--deck-size-body);
+  line-height: 1.5;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout h4 {
+  font-family: var(--deck-font-heading);
+  font-weight: 700;
+  color: var(--deck-navy);
+  margin-left: 0;
+  opacity: 1;
+}
+
+.slidev-layout h1 {
+  font-size: var(--deck-size-title);
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+
+/* `# Title` directly followed by `## Subtitle` gives the light one-line lead. */
+.slidev-layout h1:has(+ h2) {
+  margin-bottom: 0;
+}
+
+.slidev-layout h1 + h2 {
+  font-family: var(--deck-font-body);
+  font-weight: 300;
+  font-size: var(--deck-size-subtitle);
+  line-height: 1.25;
+  color: var(--deck-text);
+  margin: 2px 0 22px;
+}
+
+.slidev-layout h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 28px 0 10px;
+}
+
+.slidev-layout h3 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 22px 0 8px;
+}
+
+.slidev-layout p {
+  margin: 14px 0;
+  line-height: 1.5;
+  opacity: 1;
+}
+
+/* The default theme greys out and pulls up a paragraph after the title. */
+.slidev-layout h1 + p {
+  margin-top: 14px;
+  margin-bottom: 14px;
+  opacity: 1;
+}
+
+.slidev-layout strong,
+.slidev-layout b {
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------- lists -- */
+
+.slidev-layout ul,
+.slidev-layout ol {
+  margin: 14px 0;
+  padding-left: 50px;
+}
+
+/* Bullets are drawn by hand so their size and position match the template. */
+.slidev-layout ul {
+  list-style: none;
+}
+
+.slidev-layout ul > li {
+  position: relative;
+}
+
+.slidev-layout ul > li::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: calc(0.75em - 0.16em);
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.slidev-layout ol {
+  list-style: decimal;
+  padding-left: 40px;
+}
+
+.slidev-layout ol > li {
+  padding-left: 10px;
+}
+
+.slidev-layout li {
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.slidev-layout ol > li::marker {
+  font-weight: 300;
+}
+
+.slidev-layout li > ul,
+.slidev-layout li > ol {
+  margin: 4px 0;
+  padding-left: 30px;
+}
+
+.slidev-layout li > ul > li::before {
+  left: -22px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* --------------------------------------------------------------- links -- */
+
+.slidev-layout a {
+  color: var(--deck-link);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.slidev-layout a:hover {
+  color: var(--deck-blue);
+}
+
+/* ---------------------------------------------------------------- code -- */
+
+.slidev-layout :not(pre) > code {
+  font-family: var(--deck-font-mono);
+  font-size: 0.86em;
+  font-weight: 400;
+  color: var(--deck-code-inline);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.slidev-layout :not(pre) > code::before,
+.slidev-layout :not(pre) > code::after {
+  content: none;
+}
+
+.slidev-layout a > code {
+  color: inherit;
+}
+
+.slidev-layout .slidev-code {
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------- misc content -- */
+
+.slidev-layout blockquote {
+  background: transparent;
+  color: var(--deck-text);
+  font-size: inherit;
+  font-style: italic;
+  border-left: 3px solid var(--deck-sky);
+  border-radius: 0;
+  padding: 2px 0 2px 18px;
+  margin: 18px 0;
+}
+
+.slidev-layout table {
+  font-size: 0.85em;
+  border-collapse: collapse;
+}
+
+.slidev-layout th {
+  font-family: var(--deck-font-heading);
+  font-weight: 700;
+  color: var(--deck-navy);
+}
+
+.slidev-layout th,
+.slidev-layout td {
+  padding: 6px 12px 6px 0;
+}
+
+.slidev-layout tr {
+  border-bottom: 1px solid #dfe5ec;
+}
+
+.slidev-layout img {
+  max-height: 100%;
+}
+
+/* Small helper for the "tl;dr" / takeaway line under a list. */
+.slidev-layout .takeaway {
+  font-weight: 700;
+  margin-top: 26px;
+  padding-left: 40px;
+}
+
+/* -------------------------------------------------------------- chrome -- */
+
+.deck-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10.5px;
+  background: linear-gradient(
+    90deg,
+    var(--deck-green) 0%,
+    var(--deck-sky) 50%,
+    var(--deck-blue) 100%
+  );
+}
+
+.deck-mark {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  width: 38px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.deck-page {
+  position: absolute;
+  right: 22px;
+  bottom: 23px;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--deck-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-fineprint {
+  position: absolute;
+  left: 63px;
+  right: 70px;
+  bottom: 24px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--deck-text);
+}
+
+.deck-fineprint p {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* --------------------------------------------------------------- cover -- */
+
+.slidev-layout.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--deck-pad-x) 46px;
+  overflow: hidden;
+}
+
+.slidev-layout.cover .cover-cube {
+  position: absolute;
+  left: 596px;
+  top: 90px;
+  width: 327px;
+  max-height: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.slidev-layout.cover .cover-content {
+  position: relative;
+  max-width: 770px;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 54px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.slidev-layout.cover h1 + h2,
+.slidev-layout.cover h2 {
+  font-family: var(--deck-font-heading);
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.25;
+  color: var(--deck-navy);
+  margin: 4px 0 0;
+}
+
+.slidev-layout.cover p {
+  font-style: italic;
+  font-size: 37px;
+  line-height: 1.2;
+  margin: 26px 0 0;
+}
+
+.slidev-layout.cover .cover-logos {
+  position: absolute;
+  left: 48px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.slidev-layout.cover .cover-logos img {
+  height: 46px;
+  width: auto;
+}
+
+/* ----------------------------------------------------- statement/section -- */
+
+.slidev-layout.statement,
+.slidev-layout.section {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 40px 70px;
+}
+
+.slidev-layout.statement h1,
+.slidev-layout.section h1 {
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.slidev-layout.statement h1 + h1,
+.slidev-layout.section h1 + h1 {
+  margin-top: 46px;
+}
+
+.slidev-layout.statement p,
+.slidev-layout.section p {
+  font-size: var(--deck-size-subtitle);
+  margin: 18px 0 0;
+}
+
+/* Extra-large single word, e.g. "BACKUP". */
+.slidev-layout.statement.shout h1,
+.slidev-layout.section.shout h1 {
+  font-size: 92px;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------ two-cols -- */
+
+.slidev-layout.two-cols {
+  display: grid;
+  grid-template-columns: var(--cols, minmax(0, 1fr) minmax(0, 1fr));
+  column-gap: 34px;
+}
+
+.slidev-layout.two-cols .col-left {
+  min-width: 0;
+}
+
+/*
+ * Left column: the title stays at the top, everything below it is centred on
+ * the slide's height (level with the right column). The title and an invisible
+ * spacer at the bottom each take an equal share of the free space, which puts
+ * the text exactly in the middle. `valign: top` in the frontmatter turns this
+ * off for a slide.
+ */
+.slidev-layout.two-cols .col-left:not(.valign-top) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout.two-cols .col-left:not(.valign-top) > h1:first-child {
+  flex: 1 1 0;
+}
+
+.slidev-layout.two-cols .col-left:not(.valign-top):has(> h1:first-child)::after {
+  content: '';
+  flex: 1 1 0;
+  margin-top: 22px; /* mirrors the title's bottom margin */
+}
+
+.slidev-layout.two-cols .col-left:not(.valign-top) > h1:first-child + * {
+  margin-top: 0;
+}
+
+.slidev-layout.two-cols .col-left:not(.valign-top) > :last-child {
+  margin-bottom: 0;
+}
+
+.slidev-layout.two-cols .col-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout.two-cols .col-right > :first-child {
+  margin-top: 0;
+}
+
+.slidev-layout.two-cols .col-right img {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* A caption under an image/figure in the right column. */
+.slidev-layout .caption {
+  font-size: 12px;
+  line-height: 1.3;
+  margin: 6px 0 0;
+}
+
+/* --------------------------------------------------------------- about -- */
+
+.slidev-layout.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0;
+  padding-left: 57px;
+  padding-right: 66px;
+}
+
+.slidev-layout.about h1 {
+  margin-bottom: 4px;
+}
+
+.slidev-layout.about p {
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.45;
+  margin: 0;
+  color: #212121;
+}
+
+.slidev-layout.about ul {
+  list-style: none;
+  padding: 0;
+  margin: 34px 0 0;
+}
+
+.slidev-layout.about li::before {
+  content: none;
+}
+
+.slidev-layout.about li {
+  padding: 0;
+  margin: 0;
+  font-family: var(--deck-font-mono);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+.slidev-layout.about ul + p {
+  font-family: var(--deck-font-mono);
+  font-size: 17px;
+  line-height: 1.9;
+  margin-top: 30px;
+}
+
+.slidev-layout.about .about-photo {
+  width: 284px;
+  height: 284px;
+  max-height: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--deck-blue);
+}

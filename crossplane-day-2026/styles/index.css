@@ -254,6 +254,67 @@
   padding-left: 40px;
 }
 
+/* ------------------------------------------------- centred content -- */
+
+/*
+ * `valign: center` on a default slide: the title (and subtitle) stay at the
+ * top, everything below is centred on the slide's height. The heading and an
+ * invisible spacer at the bottom take equal shares of the free space; the
+ * spacer's margin makes up for whatever sits above the stretching heading.
+ */
+.slidev-layout.default.valign-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout.default.valign-center > h1:not(:has(+ h2)),
+.slidev-layout.default.valign-center > h1 + h2 {
+  flex: 1 1 0;
+}
+
+.slidev-layout.default.valign-center:has(> h1)::after {
+  content: '';
+  flex: 1 1 0;
+  margin-top: 22px; /* the title's bottom margin */
+}
+
+/* With a subtitle: one title line + the subtitle's margins. */
+.slidev-layout.default.valign-center:has(> h1 + h2)::after {
+  margin-top: calc(var(--deck-size-title) * 1.2 + 24px);
+}
+
+/* ------------------------------------------------------------ diagrams -- */
+
+/*
+ * Building blocks for flexbox diagrams (see the "Diagram Slide" example in
+ * slides.md). Layout itself is done with UnoCSS utilities in the markdown.
+ */
+
+/* A grey box, e.g. a component in an architecture overview. */
+.slidev-layout .node {
+  background: #eee;
+  border: 1px solid var(--deck-text);
+  padding: 12px 22px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* An icon with a small label underneath, e.g. a user. */
+.slidev-layout .actor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.slidev-layout .actor svg {
+  font-size: 44px;
+}
+
 /* -------------------------------------------------------------- chrome -- */
 
 .deck-bar {

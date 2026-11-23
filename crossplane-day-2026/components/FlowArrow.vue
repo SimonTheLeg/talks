@@ -4,20 +4,37 @@
 
   <FlowArrow />                      a ──▶ b
   <FlowArrow type="both" />          a ◀─▶ b
-  <FlowArrow type="merge" />         two rows on the left joining into one target
+  <FlowArrow type="merge" />         two rows on the left joining into one arrow
+  <FlowArrow type="converge" />      two rows on the left, each with its own arrow;
+                                     the two tips meet at the target
   <FlowArrow color="#4d73ae" />      any CSS colour
-  <FlowArrow type="merge" color="#4d73ae" bottom-color="#3f6b2a" />
+  <FlowArrow type="converge" color="var(--blue)" bottom-color="var(--green)" />
 -->
 <script setup lang="ts">
 withDefaults(defineProps<{
-  type?: 'right' | 'both' | 'merge'
+  type?: 'right' | 'both' | 'merge' | 'converge'
   color?: string
   bottomColor?: string
 }>(), { type: 'right' })
 </script>
 
 <template>
-  <div class="flow-arrow" :class="`flow-arrow-${type}`" :style="color && type !== 'merge' ? { color } : undefined">
+  <!-- Two separate arrows: the lower one is the upper one mirrored. -->
+  <div v-if="type === 'converge'" class="flow-arrow flow-arrow-converge">
+    <div
+      v-for="half in (['top', 'bottom'] as const)" :key="half"
+      class="flow-arrow-half" :class="`flow-arrow-half-${half}`"
+      :style="{ color: half === 'top' ? color : (bottomColor || color) }"
+    >
+      <div class="flow-arrow-stage">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 44 C50 44 58 66 100 100" />
+        </svg>
+        <i class="flow-arrow-tip" />
+      </div>
+    </div>
+  </div>
+  <div v-else class="flow-arrow" :class="`flow-arrow-${type}`" :style="color && type !== 'merge' ? { color } : undefined">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <template v-if="type === 'merge'">
         <path d="M0 22 C55 22 45 50 100 50" :style="color ? { stroke: color } : undefined" />
@@ -80,5 +97,61 @@ path {
 .flow-arrow-head-start {
   left: 0;
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* ------------------------------------------------------------ converge -- */
+
+/*
+ * The curves stretch with the box, so the angle at which they arrive depends
+ * on the box's proportions. The container units (cqw / cqh) give the box size
+ * to CSS, which then works out that angle and turns the arrow tips to match.
+ */
+.flow-arrow-converge {
+  container-type: size;
+}
+
+.flow-arrow-half {
+  --tip-gap: 2px; /* each tip stops this far from the centre line */
+  --angle: atan2(calc((50cqh - 8px) * 0.34), calc((100cqw - 9px) * 0.42));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+}
+
+.flow-arrow-half-bottom {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+
+/* The curve ends where the tip begins; the tip then reaches the target. */
+.flow-arrow-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: calc(10px * cos(var(--angle)));
+  bottom: calc(10px * sin(var(--angle)) + var(--tip-gap));
+}
+
+.flow-arrow-stage svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flow-arrow-tip {
+  position: absolute;
+  left: 100%;
+  top: 100%;
+  width: 11px;
+  height: 12px;
+  margin-top: -6px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform-origin: 0 50%;
+  transform: rotate(var(--angle)) translateX(-1px);
 }
 </style>

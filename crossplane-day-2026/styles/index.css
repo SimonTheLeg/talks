@@ -346,6 +346,24 @@
   line-height: 1.2;
 }
 
+/* A smaller box, e.g. a component inside another box. */
+.slidev-layout .node.node-sm {
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/*
+ * A dotted border in the three colours of the Crossplane logo (coral, yellow,
+ * teal), for boxes that are Crossplane components: `node border-crossplane`.
+ * The dots come from a small inline image: its edges (yellow, coral, teal) are
+ * repeated along each side, and its four corner dots (coral, so they never sit
+ * next to a dot of the same colour) go in the corners.
+ */
+.slidev-layout .border-crossplane {
+  border: 3px solid transparent;
+  border-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><g fill='%23ffcd3c'><circle cx='20' cy='5' r='4.5'/><circle cx='20' cy='75' r='4.5'/><circle cx='5' cy='20' r='4.5'/><circle cx='75' cy='20' r='4.5'/></g><g fill='%23f3807b'><circle cx='40' cy='5' r='4.5'/><circle cx='40' cy='75' r='4.5'/><circle cx='5' cy='40' r='4.5'/><circle cx='75' cy='40' r='4.5'/><circle cx='5' cy='5' r='4.5'/><circle cx='75' cy='5' r='4.5'/><circle cx='5' cy='75' r='4.5'/><circle cx='75' cy='75' r='4.5'/></g><g fill='%2335d0ba'><circle cx='60' cy='5' r='4.5'/><circle cx='60' cy='75' r='4.5'/><circle cx='5' cy='60' r='4.5'/><circle cx='75' cy='60' r='4.5'/></g></svg>") 10 round;
+}
+
 /* An icon with a small label underneath, e.g. a user. */
 .slidev-layout .actor {
   display: flex;

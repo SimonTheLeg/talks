@@ -9,13 +9,31 @@
                                      the two tips meet at the target
   <FlowArrow color="#4d73ae" />      any CSS colour
   <FlowArrow type="converge" color="var(--blue)" bottom-color="var(--green)" />
+
+  For merge / converge, `top-at` and `bottom-at` say where the two lines begin,
+  in percent of the arrow's height (default 22 and 78). Use them when the two
+  things on the left are not evenly spread:
+  <FlowArrow type="converge" :top-at="30" :bottom-at="86" />
+
+  Text between the tags becomes a label: above the line for straight arrows,
+  in the opening between the two curves for merge / converge.
+  <FlowArrow type="merge">single pane<br>of glass</FlowArrow>
 -->
 <script setup lang="ts">
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   type?: 'right' | 'both' | 'merge' | 'converge'
   color?: string
   bottomColor?: string
-}>(), { type: 'right' })
+  topAt?: number
+  bottomAt?: number
+}>(), { type: 'right', topAt: 22, bottomAt: 78 })
+
+// converge: each line is drawn in its own half of the box (the lower one
+// mirrored). This is where the line starts, as a fraction of that half.
+function halfStart(half: 'top' | 'bottom') {
+  const y = half === 'top' ? props.topAt * 2 : (100 - props.bottomAt) * 2
+  return Math.min(Math.max(y, 0), 90) / 100
+}
 </script>
 
 <template>
@@ -24,26 +42,28 @@ withDefaults(defineProps<{
     <div
       v-for="half in (['top', 'bottom'] as const)" :key="half"
       class="flow-arrow-half" :class="`flow-arrow-half-${half}`"
-      :style="{ color: half === 'top' ? color : (bottomColor || color) }"
+      :style="{ color: half === 'top' ? color : (bottomColor || color), '--start': halfStart(half) }"
     >
       <div class="flow-arrow-stage">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 44 C50 44 58 66 100 100" />
+          <path d="M0 0 C50 0 58 40 100 100" />
         </svg>
         <i class="flow-arrow-tip" />
       </div>
     </div>
+    <span v-if="$slots.default" class="flow-arrow-label"><slot /></span>
   </div>
   <div v-else class="flow-arrow" :class="`flow-arrow-${type}`" :style="color && type !== 'merge' ? { color } : undefined">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <template v-if="type === 'merge'">
-        <path d="M0 22 C55 22 45 50 100 50" :style="color ? { stroke: color } : undefined" />
-        <path d="M0 78 C55 78 45 50 100 50" :style="(bottomColor || color) ? { stroke: bottomColor || color } : undefined" />
+        <path :d="`M0 ${topAt} C55 ${topAt} 45 50 100 50`" :style="color ? { stroke: color } : undefined" />
+        <path :d="`M0 ${bottomAt} C55 ${bottomAt} 45 50 100 50`" :style="(bottomColor || color) ? { stroke: bottomColor || color } : undefined" />
       </template>
       <path v-else d="M0 50 H100" />
     </svg>
     <i class="flow-arrow-head flow-arrow-head-end" />
     <i v-if="type === 'both'" class="flow-arrow-head flow-arrow-head-start" />
+    <span v-if="$slots.default" class="flow-arrow-label"><slot /></span>
   </div>
 </template>
 
@@ -99,6 +119,28 @@ path {
   clip-path: polygon(100% 0, 0 50%, 100% 100%);
 }
 
+/* --------------------------------------------------------------- label -- */
+
+.flow-arrow-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(50% + 8px); /* straight arrows: just above the line */
+  text-align: center;
+  font-size: 0.8em;
+  line-height: 1.25;
+  color: var(--deck-text);
+}
+
+/* Two curves: the label sits in the opening between them. */
+.flow-arrow-merge .flow-arrow-label,
+.flow-arrow-converge .flow-arrow-label {
+  right: 42%;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
 /* ------------------------------------------------------------ converge -- */
 
 /*
@@ -111,8 +153,10 @@ path {
 }
 
 .flow-arrow-half {
-  --tip-gap: 2px; /* each tip stops this far from the centre line */
-  --angle: atan2(calc((50cqh - 8px) * 0.34), calc((100cqw - 9px) * 0.42));
+  --angle: atan2(calc((50cqh * (1 - var(--start)) - 8px) * 0.6), calc((100cqw - 9px) * 0.42));
+  /* Each tip stops this far from the centre line: 2px, or more when the arrows
+     come in so flat that the two tips would otherwise overlap. */
+  --tip-gap: max(2px, calc(6px * cos(var(--angle)) - 11px * sin(var(--angle)) + 1px));
 
   position: absolute;
   top: 0;
@@ -127,10 +171,11 @@ path {
   transform: scaleY(-1);
 }
 
-/* The curve ends where the tip begins; the tip then reaches the target. */
+/* The stage spans exactly from where the line starts (top left) to where
+   the tip begins (bottom right); the tip then reaches the target. */
 .flow-arrow-stage {
   position: absolute;
-  top: 0;
+  top: calc(var(--start) * 100%);
   left: 0;
   right: calc(10px * cos(var(--angle)));
   bottom: calc(10px * sin(var(--angle)) + var(--tip-gap));

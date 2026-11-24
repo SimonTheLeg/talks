@@ -11,6 +11,10 @@ import { defineConfig } from 'vite'
  * - removes the fixed width/height so the icon scales with the text around it
  * - gives ids (gradients, clip paths) a per-file prefix, so two logos on the
  *   same slide cannot pick up each other's gradients
+ * - writes gradient fills as plain attributes (fill="url(#id)"). Only in that
+ *   form does the icon plugin give every use of a logo its own ids. Without
+ *   it, a logo used on two slides loses its gradients (turns grey) on the
+ *   second one whenever the first slide is hidden.
  */
 function cleanSvg(svg: string) {
   const prefix = `i${createHash('sha1').update(svg).digest('hex').slice(0, 6)}`
@@ -19,6 +23,7 @@ function cleanSvg(svg: string) {
       { name: 'preset-default', params: { overrides: { inlineStyles: { onlyMatchedOnce: false } } } },
       'removeDimensions',
       { name: 'prefixIds', params: { prefix, delim: '-' } },
+      'convertStyleToAttrs',
     ],
   }).data
 }

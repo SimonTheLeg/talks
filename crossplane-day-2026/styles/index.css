@@ -22,7 +22,7 @@
   --deck-font-body: 'Roboto', ui-sans-serif, system-ui, sans-serif;
   --deck-font-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --deck-size-body: 22px;
-  --deck-size-title: 38px;
+  --deck-size-title: 34px;
   --deck-size-subtitle: 27px;
 
   /* Slide padding */
@@ -329,6 +329,27 @@
   margin-bottom: 0;
 }
 
+/*
+ * A picture on its own line (`![alt](file.png)`) takes the full width if there
+ * is room for it. If not, it shrinks, keeping its proportions, to the height
+ * that is left between the text above it and the bottom margin, so it never
+ * runs off the slide or into the fine print.
+ *
+ * For a fixed size use an <img> tag instead: <img src="..." class="h-60 mx-auto" />
+ */
+.slidev-layout.default:not(.valign-top) > p:has(> img:only-child) {
+  flex: 0 1 auto;
+  min-height: 0; /* lets this block, and only this one, give way */
+}
+
+.slidev-layout.default:not(.valign-top) > p:has(> img:only-child) > img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
 /* ------------------------------------------------------------ diagrams -- */
 
 /*
@@ -350,6 +371,16 @@
 .slidev-layout .node.node-sm {
   padding: 6px 10px;
   font-size: 14px;
+}
+
+/*
+ * A box in an accent colour, to set it apart from the grey ones:
+ * `node node-accent`. The accent is orange; another palette colour can be set
+ * on the box itself: style="--accent: var(--pink)".
+ */
+.slidev-layout .node.node-accent {
+  border-color: var(--accent, var(--orange));
+  background: color-mix(in srgb, var(--accent, var(--orange)) 16%, white);
 }
 
 /*

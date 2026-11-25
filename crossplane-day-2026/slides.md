@@ -15,7 +15,7 @@ layout: cover
 
 # What's Up And Coming In kcp
 
-## Made interesting for Crossplane Users ;)
+## Made interesting for Crossplane 🤗
 
 Simon Bein
 
@@ -53,8 +53,57 @@ layout: section
 # kcp In a Nutshell
 
 ---
+
+# Context: The Decentralized Marketplace Model
+
+<!--
+  Why do we want this:
+  * providers know best how to operate their service
+  * clear tenant model
+  * scales very well
+-->
+
+## Based on upcoming CNCF Platform Capability Factors Whitepaper
+
+<!--
+  The same arrangement as the next slide, one level up: no clusters, no operators.
+  The three boxes have the size of the cluster boxes on the next slide, so that
+  everything stays in place when stepping from this slide to the next.
+-->
+<div class="flex items-center gap-5 text-base">
+  <!-- The members: spread over the full height so they line up with the arrow's two ends -->
+  <div class="flex flex-col justify-around self-stretch">
+    <div class="actor text-blue"><carbon-user /> Member of team-a</div>
+    <div class="actor text-green"><carbon-user /> Member of team-b</div>
+  </div>
+  <!-- The negative margins bring the arrows right up to the boxes. -->
+  <FlowArrow type="merge" color="var(--blue)" bottom-color="var(--green)" class="-mr-4">single pane<br>of glass</FlowArrow>
+  <div class="node flex items-center justify-center w-[203px] h-[138px]">marketplace</div>
+  <!-- A "converge" arrow mirrored: from each provider to the marketplace.
+       flex-[0.87] makes it a little shorter than the arrow on the left, which
+       puts the marketplace where the platform owner cluster is on the next slide. -->
+  <div class="flex flex-[0.87] self-stretch -scale-x-100 -mx-4"><FlowArrow type="converge" /></div>
+  <!-- The providers. On click a Kubernetes logo appears in the top left corner
+       of each, where the cluster label starts on the next slide. -->
+  <div class="flex flex-col gap-6">
+    <div class="node relative flex items-center justify-center w-64 h-[98px]">
+      <carbon-logo-kubernetes v-click="1" class="absolute left-4 top-2 text-xl text-#326ce5" />
+      database provider
+    </div>
+    <div class="node relative flex items-center justify-center w-64 h-[98px]">
+      <carbon-logo-kubernetes v-click="1" class="absolute left-4 top-2 text-xl text-#326ce5" />
+      certificate provider
+    </div>
+  </div>
+</div>
+
+---
 clickAnimation: fade-in right
 ---
+
+<!--
+  
+-->
 
 # kcp Is A Kubernetes API-Server With Multi-Tenancy Built-In
 
@@ -96,8 +145,6 @@ clickAnimation: fade-in right
 
 # kcp's Role In A Decentralized Platform
 
-## In accordance with the [CNCF Platforms White Paper](https://cloudnativeplatforms.com/whitepapers/platforms/)
-
 <div class="flex items-center gap-5 text-base">
   <!-- The members: spread over the full height so they line up with the arrow's two ends -->
   <div class="flex flex-col justify-around self-stretch">
@@ -131,11 +178,44 @@ clickAnimation: fade-in right
 
 ---
 
-# TODO the slide with the single binary content
+# There Are Mechanism To Purposefully Break Tenancy
 
---- 
+## For Example a controller can access the resources it owns across tenants
 
-# TODO the slide which shows that you can break tenancy
+<div class="flex items-center text-base">
+  <!-- kcp. Its label sits in the top left corner without taking up room, and
+       the box has the same padding above and below: that keeps the content in
+       the middle of the box, level with the arrow coming in from the right. -->
+  <div class="relative flex border border-slate pl-5 py-9">
+    <div class="absolute left-4 top-2 text-2xl"><logo-kcp /> kcp</div>
+    <!-- The consumers: label at the top, the database-api box below it in the
+         left half. Two rows of equal height keep the two consumer boxes
+         evenly spread. -->
+    <div class="grid grid-rows-2">
+      <div class="flex items-center py-3">
+        <div class="w-100 border border-blue bg-white px-4 py-2">
+          <div class="text-blue">tenant consumer-a</div>
+          <div class="node node-accent mt-2 w-1/2">database-api<br>object</div>
+        </div>
+      </div>
+      <div class="flex items-center py-3">
+        <div class="w-100 border border-green bg-white px-4 py-2">
+          <div class="text-green">tenant consumer-b</div>
+          <div class="node node-accent mt-2 w-1/2">database-api<br>object</div>
+        </div>
+      </div>
+    </div>
+    <!-- A "diverge" arrow mirrored: from where the provider's arrow arrives to
+         each database-api box. The negative margin lets the arrows reach into
+         the consumer boxes, across the empty right half; top-at / bottom-at put
+         them level with the database-api boxes. With bend the split is done
+         before the arrows enter the consumer boxes. -->
+    <div class="flex flex-none w-[311px] -scale-x-100 -ml-[196px]"><FlowArrow type="diverge" :top-at="30.1" :bottom-at="80.1" :bend="33" color="var(--orange)" /></div>
+  </div>
+  <!-- From the provider to kcp (mirrored, so the tip is on the left) -->
+  <div class="flex flex-1 self-stretch -scale-x-100"><FlowArrow color="var(--orange)" /></div>
+  <div class="node node-accent flex items-center gap-3"><carbon-logo-kubernetes class="flex-none text-4xl text-#326ce5" /><div>database provider <br> controller</div></div>
+</div>
 
 ---
 
@@ -178,17 +258,27 @@ layout: section
 
 # Time For A Little Demo
 
---- 
+<!-- 
+
+Speaker Notes:
+*  You can use any Kubernetes compatible tools and
+controllers to interact with kcp
+* Each tenant has their own connection details (kubeconfig) and behaves like a distinct api-server 
+* Tenants take milliseconds to provision and around 3 MB of RAM each
+
+-->
+
+---
 layout: section
 ---
 
 # kcp: The Year in Review
 
-## Here I tell you now why we are so great
-
 ---
 
 # For The Numberphiles
+
+## Sept. 2025-2026 compared to Sept. 2024-2025
 
 - **21** releases (vs 9)
 - **489** merged PRs (+83%)
@@ -201,64 +291,37 @@ layout: section
 
 ---
 
-# Two CVEs fixed on every release line
+# We Established a Security Process
 
-- **CVE-2026-61682 · Critical:** Front-proxy X-Remote-\* headers
-- **CVE-2026-39429 · High:** Cache server authn/authz
-- **TBD · TBD:** Thank you for your submissions!
+And it is not just for show:
 
-<p class="takeaway">6+ dependency CVEs patched</p>
+- 12 Security Advisories published
+- Several Issues have been reported by community members ❤️
 
----
-layout: section
----
 
-# Performance Improvements
+<p class="takeaway">
+That being said: If you have not already, please update to v0.33.2, <br> v0.32.5, or v0.31.6!
+</p>
+
 
 ---
 
 # Memory per empty workspace down 68%
 
-- **−68%** memory per empty workspace (9.8 → 3.1 MiB)
-- **−57%** root shard replica peak memory (~112 → <48 GiB)
-- **−42%** median boot time (12.2 → 7.1 s)
-
----
-
-# What changes with cluster-aware GC (v0.32.0+)
-## Memory Consumption lowers from ~9.8 MiB to ~3.1 MiB per empty workspace
-
-<div class="grid grid-cols-2 gap-10 px-16">
-  <div><img src="./assets/whats-new/gc-memory-v0.30.3.png" class="h-62 mx-auto" /><p class="caption text-center">kcp v0.30.3</p></div>
-  <div><img src="./assets/whats-new/gc-memory-v0.32.0.png" class="h-62 mx-auto" /><p class="caption text-center">kcp v0.32.0</p></div>
-</div>
-
----
-
-# What changes with cluster-aware GC (v0.32.0+)
-## Overall GPU spikes are ~50% lower
-
-<div class="grid grid-cols-2 gap-10 px-16">
-  <div><img src="./assets/whats-new/gc-cpu-v0.30.3.png" class="h-62 mx-auto" /><p class="caption text-center">kcp v0.30.3</p></div>
-  <div><img src="./assets/whats-new/gc-cpu-v0.32.0.png" class="h-62 mx-auto" /><p class="caption text-center">kcp v0.32.0</p></div>
-</div>
-
----
-
-# After fixing Resource Quotas (v0.32.2+)
+Using cluster-aware Garbagecollection, fixes to ResourceQuotaController, and metrics cardinality: Memory of an empty workspace goes from **~9.8 -> 3.1 MiB** (starting v0.32.2)
 
 ![shard memory, v0.31.0 compared with v0.32.1-prerelease](./assets/whats-new/resource-quotas.png)
 
----
 
-# Fixes beyond memory at 10k workspaces
+<FinePrint> We also fixed the bug where deletion of an empty workspace took forever :)</FinePrint>
 
-| Metric                    | Before         | After        |
-| ------------------------- | -------------- | ------------ |
-| Delete 10k-workspace tree | ~1 hour        | Immediate    |
-| Metrics series            | +165k, growing | 140k less    |
-| CPU spikes on create      | Baseline       | ~50% lower   |
-| Cold start                | 30–60 s        | ~30 s faster |
+--- #
+
+# Fresh Out Of The Oven: Kubernetes 1.37 features
+
+- Large LIST and GET requests can now be use data streaming making them [more resource efficient](https://github.com/etcd-io/etcd/pull/21701) (requires etcd >= 3.7)
+
+- Admission webhooks can no longer intercept (and interrupt) TokenReviews and SubjectAccessReviews
 
 ---
 
@@ -272,45 +335,10 @@ layout: section
 - kcp-operator
 
 ---
-
-# Updates from the ecosystem
-
-<div class="grid grid-cols-2 gap-10">
-<div>
-
-### kcp-operator
-
-**21 releases**
-
-v0.3 → v0.10 · ~110 merged PRs
-
-- External virtual workspaces
-- HA cache server, external etcd
-- Importable controllers
-
-</div>
-<div>
-
-### contrib-virtual-workspaces
-
-**3 new VWs** (more coming)
-
-New repo · v0.1.0 in Sep 2026
-
-- Access: which workspaces can I see?
-- MCP, scoped to the caller
-- Ephemeral: never hits etcd
-
-</div>
-</div>
-
----
 layout: section
 ---
 
 # kcp What’s Next
-
-Built on what landed this year
 
 ---
 
@@ -343,18 +371,41 @@ Built on what landed this year
 ---
 
 # Roadmap: Migration
+
 ## Beta, then rebalancing
 
-- **Landed:** `LogicalClusterMigration` moves a logical cluster to another shard (alpha)
-- **Hardened since:** cancel a running migration, checksum the copy before the origin is cleaned up
-- **Next:** online migration that only blocks access for the cutover, and keeps wildcard watches open
-- **Then:** use it to rebalance logical clusters across shards
+<!-- Two columns, one per shard. The grid rows (shards, arrows, etcds) keep the
+     two etcd boxes the same height, whatever is inside them. -->
+<div class="grid grid-cols-[18rem_18rem] justify-center gap-x-16 text-base">
+  <div class="node"><logo-kcp /> shard a</div>
+  <div class="node"><logo-kcp /> shard b</div>
+  <FlowArrow vertical type="both" class="h-12" />
+  <FlowArrow vertical type="both" class="h-12" />
+  <div class="border border-blue">
+    <div class="bg-#eee px-5 py-2 text-center text-2xl"><logo-etcd /> etcd a</div>
+    <div class="p-4"><div class="node node-accent">LogicalCluster</div></div>
+  </div>
+  <div class="border border-blue">
+    <div class="bg-#eee px-5 py-2 text-center text-2xl"><logo-etcd /> etcd b</div>
+  </div>
+</div>
 
 <FinePrint>kcp-dev/kcp #4191 · #4465 · #4548 · #4410 · #4412</FinePrint>
+
+<!--
+Landed: LogicalClusterMigration moves a logical cluster to another shard (alpha)
+
+Hardened since: cancel a running migration, checksum the copy before the origin is cleaned up
+
+Next: online migration that only blocks access for the cutover, and keeps wildcard watches open
+
+Then: use it to rebalance logical clusters across shards
+-->
 
 ---
 
 # Roadmap: De-root’ing
+
 ## Self-contained workspaces
 
 - **Goal:** the root shard stops being a single point of failure
@@ -367,6 +418,7 @@ Built on what landed this year
 ---
 
 # Roadmap: Distributed Cache
+
 ## Replication, regional reads
 
 - **Today:** one cache server for all shards: a single point of failure and a scaling ceiling
@@ -378,19 +430,21 @@ Built on what landed this year
 
 ---
 
-# Roadmap: Scheduling
-## Capacity-aware placement
+# Roadmap: Capacity-aware placement
 
 - **Today:** a new workspace lands on a random shard
 - **Landed:** shards can be cordoned, and full shards are skipped
 - **Next:** the scheduler knows how many logical clusters each shard holds, so fresh shards fill up first
 - **Next:** shard heartbeats: an offline shard turns `NotReady` and gets no new workspaces
 
+<!--
 <FinePrint>kcp-dev/kcp #4371 · #4378 · #4256 · #4336 · platform-mesh/backlog #333</FinePrint>
+-->
 
 ---
 
 # Roadmap: Capacity Control
+
 ## Soft and hard shard limits
 
 <div class="grid grid-cols-[3fr_2fr] gap-10 items-center">
@@ -423,15 +477,67 @@ status:
 
 ---
 
+# Conceptual Phase
+
+## Requested by several adopters, not started yet
+
+<div class="grid grid-cols-2 gap-10">
+<div>
+
+### Priority and fairness
+
+- **Today:** no per-workspace limits, so one tenant can saturate a shard
+- **Measured:** a 12k writes/s burst pushed LIST p99 for others to 3 s
+- **Idea:** API Priority and Fairness per logical cluster
+
+</div>
+<div>
+
+### Service bundling
+
+- **Today:** every provider’s API is bound on its own
+- **Need:** services that depend on services of other providers
+- **Idea:** offer them as one bundle
+
+</div>
+</div>
+
+<FinePrint>kcp-dev/kcp #4397</FinePrint>
+
+---
+
 # Next target: <100 KiB per workspace
+
 ## 3.1 MiB → <100 KiB memory per empty workspace (#4402)
 
 - Drop duplicate object copies
 - Automated load test every release
 
 ---
-layout: statement
-class: shout
+layout: two-cols
+cols: 9fr 4fr
 ---
 
-# BACKUP
+# Wrapping Up
+
+We are really getting traction with the project.
+
+Get In Touch via #kcp-users Slack or visit our Community Meeting every other Thursday.
+
+I am still here until the end of the coffee break for chatting.
+
+
+<p class="font-bold text-$deck-navy">kcp is a community project! We welcome everyone to build the project’s future together.</p>
+
+::right::
+
+<!-- The QR code leads to https://kcp.io -->
+<img src="./assets/qr-kcp-io.svg" alt="QR code for https://kcp.io" class="w-full" />
+
+<div class="mt-3 font-mono font-400 leading-relaxed">
+  <a href="https://kcp.io" class="text-xl">https://kcp.io</a>
+  <div class="mt-3 text-sm">
+    <a href="https://github.com/SimonTheLeg">github.com/SimonTheLeg</a><br>
+    <a href="https://linkedin.com/in/simon-bein">linkedin.com/in/simon-bein</a>
+  </div>
+</div>

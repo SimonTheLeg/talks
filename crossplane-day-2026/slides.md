@@ -1,6 +1,6 @@
 ---
 theme: default
-title: What's Up And Coming In kcp (for Crossplane)
+title: What's Up And Coming In kcp (For Crossplane)
 author: Simon Bein
 colorSchema: light
 aspectRatio: 16/9
@@ -50,7 +50,7 @@ layout: section
 layout: section
 ---
 
-# kcp In a Nutshell
+# kcp In A Nutshell
 
 ---
 
@@ -141,7 +141,7 @@ clickAnimation: fade-in right
 
 ---
 
-# kcp's Role In A Decentralized Platform
+# kcp's Role In The Decentralized Marketplace Model
 
 <div class="flex items-center gap-5 text-base">
   <!-- The members: spread over the full height so they line up with the arrow's two ends -->
@@ -214,7 +214,7 @@ clickAnimation: fade-in right
 
 # There Are Mechanisms To Purposefully Break Tenancy
 
-## For Example a controller can access the resources it owns across tenants
+## For example, a controller can access the resources it owns across tenants
 
 <!-- The two boxes sit together in the middle of the slide; the arrow between
      them has a fixed length (w-40). -->
@@ -273,7 +273,7 @@ controllers to interact with kcp
 layout: section
 ---
 
-# kcp: The Year in Review
+# kcp: The Year In Review
 
 ---
 
@@ -292,7 +292,7 @@ layout: section
 
 ---
 
-# We Established a Security Process
+# We Established A Security Process
 
 And it is not just for show:
 
@@ -305,9 +305,9 @@ That being said: If you have not already, please update to v0.33.2, <br> v0.32.5
 
 ---
 
-# Memory per empty workspace down 68%
+# Memory Per Empty Workspace Down 68%
 
-Using cluster-aware Garbagecollection, fixes to ResourceQuotaController, and metrics cardinality: Memory of an empty workspace goes from **~9.8 -> 3.1 MiB** (starting v0.32.2)
+Using cluster-aware garbage collection, fixes to ResourceQuotaController, and metrics cardinality: Memory of an empty workspace goes from **~9.8 -> 3.1 MiB** (starting v0.32.2)
 
 ![shard memory, v0.31.0 compared with v0.32.1-prerelease](./assets/whats-new/resource-quotas.png)
 
@@ -315,15 +315,15 @@ Using cluster-aware Garbagecollection, fixes to ResourceQuotaController, and met
 
 ---
 
-# Fresh Out Of The Oven: Kubernetes 1.37 features
+# Fresh Out Of The Oven: Kubernetes 1.37 Features
 
-- Large LIST and GET requests can now be use data streaming making them [more resource efficient](https://github.com/etcd-io/etcd/pull/21701) (requires etcd >= 3.7)
+- Large LIST and GET requests can now use data streaming, making them [more resource efficient](https://github.com/etcd-io/etcd/pull/21701) (requires etcd >= 3.7)
 
 - Admission webhooks can no longer intercept (and interrupt) TokenReviews and SubjectAccessReviews
 
 ---
 
-# There are many more things, sadly cut for time
+# There Are Many More Things, Sadly Cut For Time
 
 - Virtual & Cached Resources (alpha)
 - Per-workspace authentication
@@ -381,7 +381,7 @@ clicks: 1
 
 <style>
 /* The LogicalCluster rests in shard a, moves over to shard b, rests there and
-   moves back: five round trips, starting on the first click. Its data does the same from
+   moves back: four round trips, starting on the first click. Its data does the same from
    etcd a to etcd b, at the same moment. 22rem is the distance from one side to
    the other: a column (18rem) plus the gap between the two (4rem). */
 .migrating {
@@ -407,7 +407,7 @@ Then: use it to rebalance logical clusters across shards
 
 ---
 
-# Roadmap: De-root’ing
+# Roadmap: De-Root’ing
 
 ## Self-contained workspaces
 
@@ -437,7 +437,7 @@ Then: use it to rebalance logical clusters across shards
 
 ---
 
-# Roadmap: Capacity-aware placement
+# Roadmap: Capacity-Aware Placement
 
 - **Today:** a new workspace lands on a random shard
 - **Landed:** shards can be cordoned, and full shards are skipped
@@ -517,7 +517,7 @@ status:
 layout: section
 ---
 
-# Moonshot: <br> ~100 KiB per workspace [#4402](https://github.com/kcp-dev/kcp/issues/4402)
+# Moonshot: <br> ~100 KiB Per Workspace [#4402](https://github.com/kcp-dev/kcp/issues/4402)
 
 ---
 layout: two-cols
@@ -528,7 +528,7 @@ cols: 9fr 4fr
 
 We are really getting traction with the project.
 
-Get In Touch via #kcp-users Slack or visit our Community Meeting every other Thursday.
+Get in touch via #kcp-users Slack or visit our Community Meeting every other Thursday.
 
 I am still here until the end of the coffee break for chatting.
 

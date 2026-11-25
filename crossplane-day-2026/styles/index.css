@@ -367,6 +367,12 @@
   line-height: 1.2;
 }
 
+/* A medium-sized box, between the standard and the small one. */
+.slidev-layout .node.node-md {
+  padding: 8px 14px;
+  font-size: 18px;
+}
+
 /* A smaller box, e.g. a component inside another box. */
 .slidev-layout .node.node-sm {
   padding: 6px 10px;

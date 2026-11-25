@@ -298,11 +298,9 @@ And it is not just for show:
 - 12 Security Advisories published
 - Several Issues have been reported by community members ❤️
 
-
 <p class="takeaway">
 That being said: If you have not already, please update to v0.33.2, <br> v0.32.5, or v0.31.6!
 </p>
-
 
 ---
 
@@ -311,7 +309,6 @@ That being said: If you have not already, please update to v0.33.2, <br> v0.32.5
 Using cluster-aware Garbagecollection, fixes to ResourceQuotaController, and metrics cardinality: Memory of an empty workspace goes from **~9.8 -> 3.1 MiB** (starting v0.32.2)
 
 ![shard memory, v0.31.0 compared with v0.32.1-prerelease](./assets/whats-new/resource-quotas.png)
-
 
 <FinePrint> We also fixed the bug where deletion of an empty workspace took forever :)</FinePrint>
 
@@ -341,49 +338,37 @@ layout: section
 # kcp What’s Next
 
 ---
-
-# Roadmap: five underway, two requested
-
-<div class="grid grid-cols-[3fr_2fr] gap-10">
-<div>
-
-### Underway
-
-- **Migration:** Beta, then rebalancing
-- **De-root’ing:** Self-contained workspaces
-- **Distributed cache:** Replication, regional reads
-- **Scheduling:** Capacity-aware placement
-- **Capacity control:** Soft and hard shard limits
-
-</div>
-<div>
-
-### Requested by several adopters, not started yet
-
-- Services/cross-producer\* dependencies
-- Priority and fairness across logical clusters
-
-</div>
-</div>
-
-<FinePrint>* Producer = provider</FinePrint>
-
+clicks: 1
 ---
 
-# Roadmap: Migration
-
-## Beta, then rebalancing
+# Roadmap: Migration (Beta)
 
 <!-- Two columns, one per shard. The grid rows (shards, arrows, etcds) keep the
-     two etcd boxes the same height, whatever is inside them. -->
+     boxes in a row the same height, although only the left one has something
+     in it. The LogicalCluster and its data in etcd keep travelling to the
+     other side and back, together: see the style block below. They start on
+     the first click: `clicks: 1` above gives the slide that one click, and
+     the two boxes only get the `migrating` class once it has happened. -->
 <div class="grid grid-cols-[18rem_18rem] justify-center gap-x-16 text-base">
-  <div class="node"><logo-kcp /> shard a</div>
+  <div class="node">
+    <logo-kcp /> shard a
+    <div class="node node-accent mt-3" :class="{ migrating: $clicks >= 1 }">LogicalCluster</div>
+  </div>
   <div class="node"><logo-kcp /> shard b</div>
   <FlowArrow vertical type="both" class="h-12" />
   <FlowArrow vertical type="both" class="h-12" />
   <div class="border border-blue">
     <div class="bg-#eee px-5 py-2 text-center text-2xl"><logo-etcd /> etcd a</div>
-    <div class="p-4"><div class="node node-accent">LogicalCluster</div></div>
+    <!-- The LogicalCluster's data: one box split into four. Each part overlaps
+         the one before it by its border, so the lines between them stay thin. -->
+    <div class="p-4">
+      <div class="flex" :class="{ migrating: $clicks >= 1 }">
+        <div class="node node-sm node-accent flex-auto">cm</div>
+        <div class="node node-sm node-accent flex-auto -ml-px">secrets</div>
+        <div class="node node-sm node-accent flex-auto -ml-px">apis</div>
+        <div class="node node-sm node-accent flex-auto -ml-px">...</div>
+      </div>
+    </div>
   </div>
   <div class="border border-blue">
     <div class="bg-#eee px-5 py-2 text-center text-2xl"><logo-etcd /> etcd b</div>
@@ -391,6 +376,22 @@ layout: section
 </div>
 
 <FinePrint>kcp-dev/kcp #4191 · #4465 · #4548 · #4410 · #4412</FinePrint>
+
+<style>
+/* The LogicalCluster rests in shard a, moves over to shard b, rests there and
+   moves back: five round trips, starting on the first click. Its data does the same from
+   etcd a to etcd b, at the same moment. 22rem is the distance from one side to
+   the other: a column (18rem) plus the gap between the two (4rem). */
+.migrating {
+  animation: migrate 6s ease-in-out 4;
+}
+
+@keyframes migrate {
+  0%, 20% { transform: translateX(0); }
+  50%, 70% { transform: translateX(22rem); }
+  100% { transform: translateX(0); }
+}
+</style>
 
 <!--
 Landed: LogicalClusterMigration moves a logical cluster to another shard (alpha)
@@ -479,8 +480,6 @@ status:
 
 # Conceptual Phase
 
-## Requested by several adopters, not started yet
-
 <div class="grid grid-cols-2 gap-10">
 <div>
 
@@ -505,13 +504,11 @@ status:
 <FinePrint>kcp-dev/kcp #4397</FinePrint>
 
 ---
+layout: section
+---
 
-# Next target: <100 KiB per workspace
+# Moonshot: <br> ~100 KiB per workspace [#4402](https://github.com/kcp-dev/kcp/issues/4402)
 
-## 3.1 MiB → <100 KiB memory per empty workspace (#4402)
-
-- Drop duplicate object copies
-- Automated load test every release
 
 ---
 layout: two-cols
@@ -525,7 +522,6 @@ We are really getting traction with the project.
 Get In Touch via #kcp-users Slack or visit our Community Meeting every other Thursday.
 
 I am still here until the end of the coffee break for chatting.
-
 
 <p class="font-bold text-$deck-navy">kcp is a community project! We welcome everyone to build the project’s future together.</p>
 

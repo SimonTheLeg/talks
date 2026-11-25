@@ -2,5 +2,23 @@
   "slidev.include": [
     "**/slides.md",
     "example.md"
-  ]
+  ],
+  "workbench.colorCustomizations": {
+    "commandCenter.border": "#e7e7e799",
+    "commandCenter.foreground": "#e7e7e7",
+    "sash.hoverBorder": "#b4610f",
+    "statusBar.background": "#85480b",
+    "statusBar.debuggingBackground": "#85480b",
+    "statusBar.debuggingForeground": "#e7e7e7",
+    "statusBar.foreground": "#e7e7e7",
+    "statusBar.inactiveBackground": "#85480b",
+    "statusBarItem.hoverBackground": "#b4610f",
+    "statusBarItem.remoteBackground": "#021d10",
+    "statusBarItem.remoteForeground": "#e7e7e7",
+    "titleBar.activeBackground": "#85480b",
+    "titleBar.activeForeground": "#e7e7e7",
+    "titleBar.inactiveBackground": "#85480b99",
+    "titleBar.inactiveForeground": "#e7e7e799"
+  },
+  "peacock.color": "#85480b"
 }

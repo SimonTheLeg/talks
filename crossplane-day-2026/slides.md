@@ -224,33 +224,34 @@ clickAnimation: fade-in right
        the middle of the box, level with the arrow coming in from the right. -->
   <div class="relative flex border border-slate pl-5 py-9">
     <div class="absolute left-4 top-2 text-2xl"><logo-kcp /> kcp</div>
-    <!-- The consumers: label at the top, the database-api box below it in the
-         left half. Two rows of equal height keep the two consumer boxes
-         evenly spread. -->
+    <!-- The consumers: label at the top, the database object below it on the
+         left, as wide as its text. Two rows of equal height keep the two
+         consumer boxes evenly spread. -->
     <div class="grid grid-rows-2">
       <div class="flex items-center py-2">
         <div class="w-80 border border-blue bg-white px-4 py-2">
           <div class="text-blue">tenant consumer-a</div>
-          <div class="node node-md node-accent mt-2 w-1/2">database api<br>object</div>
+          <div class="node node-md node-accent mt-2 w-fit">mysql.sql.crossplane.io<br><i>Database</i></div>
         </div>
       </div>
       <div class="flex items-center py-2">
         <div class="w-80 border border-green bg-white px-4 py-2">
           <div class="text-green">tenant consumer-b</div>
-          <div class="node node-md node-accent mt-2 w-1/2">database api<br>object</div>
+          <div class="node node-md node-accent mt-2 w-fit">mysql.sql.crossplane.io<br><i>Database</i></div>
         </div>
       </div>
     </div>
     <!-- A "diverge" arrow mirrored: from where the provider's arrow arrives to
-         each database-api box. The negative margin lets the arrows reach into
-         the consumer boxes, across the empty right half; top-at / bottom-at put
-         them level with the database-api boxes. With bend the split is done
-         before the arrows enter the consumer boxes. -->
-    <div class="flex flex-none w-[271px] -scale-x-100 -ml-[156px]"><FlowArrow type="diverge" :top-at="31.3" :bottom-at="81.3" :bend="38" color="var(--orange)" /></div>
+         each database object. The negative margin lets the arrows reach into
+         the consumer boxes, across the empty space on the right; top-at /
+         bottom-at put them level with the database objects. With bend the
+         split is done before the arrows enter the consumer boxes. -->
+    <div class="flex flex-none w-[200px] -scale-x-100 -ml-[85px]"><FlowArrow type="diverge" :top-at="31.3" :bottom-at="81.3" :bend="52" color="var(--orange)" /></div>
   </div>
   <!-- From the provider to kcp (mirrored, so the tip is on the left) -->
   <div class="flex flex-none w-40 self-stretch -scale-x-100"><FlowArrow color="var(--orange)" /></div>
-  <ClusterBox color="var(--orange)" class="px-[14px] py-2 text-center text-lg leading-[1.2]">database provider <br> controller</ClusterBox>
+  <!-- The same Crossplane box as on the previous slide, at this slide's text size -->
+  <div class="node node-md border-crossplane"><logo-crossplane class="w-[0.6em]" /> crossplane<br>provider-sql</div>
 </div>
 
 ---
@@ -286,7 +287,7 @@ layout: section
 - **34** authors (23 first-time)
 - **171** e2e tests (2.1×)
 
-**Thank you to all 34 authors ❤️**
+**Thank you to all 34 authors of the past year ❤️**
 
 ![The 34 authors](./assets/whats-new/contributors.png)
 
@@ -314,34 +315,10 @@ Using cluster-aware garbage collection, fixes to ResourceQuotaController, and me
 <FinePrint> We also fixed the bug where deletion of an empty workspace took forever :)</FinePrint>
 
 ---
-
-# Fresh Out Of The Oven: Kubernetes 1.37 Features
-
-- Large LIST and GET requests can now use data streaming, making them [more resource efficient](https://github.com/etcd-io/etcd/pull/21701) (requires etcd >= 3.7)
-
-- Admission webhooks can no longer intercept (and interrupt) TokenReviews and SubjectAccessReviews
-
----
-
-# There Are Many More Things, Sadly Cut For Time
-
-- Virtual & Cached Resources (alpha)
-- Per-workspace authentication
-- Cross-shard service accounts
-- Staging repos/Monorepo
-- kcp-operator
-
----
-layout: section
----
-
-# kcp What’s Next
-
----
 clicks: 1
 ---
 
-# Roadmap: Migration (Beta)
+# Roadmap: LogicalCluster Migration (Alpha)
 
 <!-- Two columns, one per shard. The grid rows (shards, arrows, etcds) keep the
      boxes in a row the same height, although only the left one has something
@@ -381,11 +358,14 @@ clicks: 1
 
 <style>
 /* The LogicalCluster rests in shard a, moves over to shard b, rests there and
-   moves back: four round trips, starting on the first click. Its data does the same from
-   etcd a to etcd b, at the same moment. 22rem is the distance from one side to
-   the other: a column (18rem) plus the gap between the two (4rem). */
+   moves back, starting on the first click. Its data does the same from etcd a
+   to etcd b, at the same moment. 22rem is the distance from one side to the
+   other: a column (18rem) plus the gap between the two (4rem).
+
+   3.5 rounds: three full round trips and then one last move to shard b, where
+   `forwards` keeps the boxes. Any number ending in .5 ends on the right. */
 .migrating {
-  animation: migrate 6s ease-in-out 4;
+  animation: migrate 6s ease-in-out 1.5 forwards;
 }
 
 @keyframes migrate {
@@ -404,6 +384,29 @@ Next: online migration that only blocks access for the cutover, and keeps wildca
 
 Then: use it to rebalance logical clusters across shards
 -->
+
+---
+
+# Fresh Out Of The Oven: Kubernetes 1.37 Features
+
+- Large LIST and GET requests can now use data streaming, making them [more resource efficient](https://github.com/etcd-io/etcd/pull/21701) (requires etcd >= 3.7)
+
+- Admission webhooks can no longer intercept (and interrupt) TokenReviews and SubjectAccessReviews
+
+---
+
+# There Are Many More Things, Sadly Cut For Time
+
+- Virtual- & Cached Resources (alpha)
+- Per-workspace authentication
+- Cross-shard service accounts
+- kcp-operator
+
+---
+layout: section
+---
+
+# kcp What’s Next
 
 ---
 
@@ -517,7 +520,7 @@ status:
 layout: section
 ---
 
-# Moonshot: <br> ~100 KiB Per Workspace [#4402](https://github.com/kcp-dev/kcp/issues/4402)
+# Memory Moonshot: <br> ~100 KiB Per Workspace [#4402](https://github.com/kcp-dev/kcp/issues/4402)
 
 ---
 layout: two-cols

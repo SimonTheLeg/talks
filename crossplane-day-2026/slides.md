@@ -15,7 +15,7 @@ layout: cover
 
 # What's Up And Coming In kcp
 
-## Made interesting for Crossplane 🤗
+## Made interesting for Crossplane<logo-crossplane />
 
 Simon Bein
 
@@ -78,22 +78,16 @@ layout: section
   </div>
   <!-- The negative margins bring the arrows right up to the boxes. -->
   <FlowArrow type="merge" color="var(--blue)" bottom-color="var(--green)" class="-mr-4">single pane<br>of glass</FlowArrow>
-  <div class="node flex items-center justify-center w-[203px] h-[138px]">marketplace</div>
+  <div class="node flex items-center justify-center w-[183px] h-[131.8px]">marketplace</div>
   <!-- A "converge" arrow mirrored: from each provider to the marketplace.
-       flex-[0.87] makes it a little shorter than the arrow on the left, which
+       flex-[0.876] makes it a little shorter than the arrow on the left, which
        puts the marketplace where the platform owner cluster is on the next slide. -->
-  <div class="flex flex-[0.87] self-stretch -scale-x-100 -mx-4"><FlowArrow type="converge" /></div>
-  <!-- The providers. On click a Kubernetes logo appears in the top left corner
-       of each, where the cluster label starts on the next slide. -->
+  <div class="flex flex-[0.876] self-stretch -scale-x-100 -mx-4"><FlowArrow type="converge" /></div>
+  <!-- The providers. On click the Kubernetes logo appears on the corner of
+       each, where it also sits on the next slide. -->
   <div class="flex flex-col gap-6">
-    <div class="node relative flex items-center justify-center w-64 h-[98px]">
-      <carbon-logo-kubernetes v-click="1" class="absolute left-4 top-2 text-xl text-#326ce5" />
-      database provider
-    </div>
-    <div class="node relative flex items-center justify-center w-64 h-[98px]">
-      <carbon-logo-kubernetes v-click="1" class="absolute left-4 top-2 text-xl text-#326ce5" />
-      certificate provider
-    </div>
+    <ClusterBox :logo-at="1" class="flex items-center justify-center w-64 h-[95.6px] text-2xl">database provider</ClusterBox>
+    <ClusterBox :logo-at="1" class="flex items-center justify-center w-64 h-[95.6px] text-2xl">certificate provider</ClusterBox>
   </div>
 </div>
 
@@ -105,34 +99,38 @@ clickAnimation: fade-in right
   
 -->
 
-# kcp Is A Kubernetes API-Server With Multi-Tenancy Built-In
+# kcp Is A Standalone Kubernetes API-Server With Multi-Tenancy Built-In
 
 <div class="flex items-center gap-5 text-base">
-  <!-- Steps 1 + 2: a two-column grid keeps each user level with their kubeconfig -->
+  <!-- Order of appearance: kcp is there from the start, then
+         click 1  etcd (the box only) and its arrow
+         click 2  the two users
+         click 3  their kubeconfigs and the arrows to kcp
+         click 4  the magic wand and what is stored in etcd -->
+  <!-- A two-column grid keeps each user level with their kubeconfig -->
   <div class="grid grid-cols-[auto_auto] items-center gap-x-6 gap-y-12">
-    <div v-click="1" class="actor text-blue"><carbon-user /> Member of team-a</div>
-    <div v-click="2" class="flex items-center gap-3">
+    <div v-click="2" class="actor text-blue"><carbon-user /> Member of team-a</div>
+    <div v-click="3" class="flex items-center gap-3">
       <carbon-document class="text-4xl text-blue" />
       <div>kubeconfig<br><span class="font-mono text-xs">mykcp:6443/root/<b class="text-blue">team-a</b></span></div>
     </div>
-    <div v-click="1" class="actor text-green"><carbon-user /> Member of team-b</div>
-    <div v-click="2" class="flex items-center gap-3">
+    <div v-click="2" class="actor text-green"><carbon-user /> Member of team-b</div>
+    <div v-click="3" class="flex items-center gap-3">
       <carbon-document class="text-4xl text-green" />
       <div>kubeconfig<br><span class="font-mono text-xs">mykcp:6443/root/<b class="text-green">team-b</b></span></div>
     </div>
   </div>
-  <!-- Step 3 -->
   <FlowArrow v-click="3" type="converge" color="var(--blue)" bottom-color="var(--green)" />
-  <div v-click="3" class="node relative">
+  <div class="node relative">
     <!-- sits on top of the box: anchored to it, so it follows wherever the box ends up -->
-    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-3xl text-$deck-navy"><carbon-magic-wand-filled /></div>
+    <div v-click="4" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 text-3xl text-$deck-navy"><carbon-magic-wand-filled /></div>
     <logo-kcp /> kcp <logo-k8s-api />
   </div>
-  <!-- Step 4 -->
-  <FlowArrow v-click="4" type="both" />
-  <div v-click="4" class="border border-blue">
+  <FlowArrow v-click="1" type="both" />
+  <div v-click="1" class="border border-$deck-text">
     <div class="bg-#eee px-5 py-2 text-center text-2xl"><logo-etcd /> etcd</div>
-    <div class="px-3 py-2 leading-snug">
+    <!-- The box has its full size from click 1 on; only the text waits -->
+    <div v-click="4" class="px-3 py-2 leading-snug">
       <div><b class="text-blue">/team-a/</b>namespaces</div>
       <div><b class="text-blue">/team-a/</b>configmaps</div>
       <div class="mt-3"><b class="text-green">/team-b/</b>namespaces</div>
@@ -153,68 +151,24 @@ clickAnimation: fade-in right
   </div>
   <!-- The negative margins let the arrows reach across a cluster box's border
        and padding, up to the box inside it. -->
-  <FlowArrow type="merge" color="var(--blue)" bottom-color="var(--green)" class="min-w-40 -mr-[33px]">single pane<br>of glass</FlowArrow>
+  <FlowArrow type="merge" color="var(--blue)" bottom-color="var(--green)" class="min-w-40 -mr-[34px]">single pane<br>of glass</FlowArrow>
   <!-- The platform owner cluster. The three grid rows (label, kcp, empty) keep
        kcp in the middle of the box, level with the arrow tips. -->
-  <div class="grid grid-rows-[1fr_auto_1fr] gap-y-2 border border-slate px-4 py-2">
-    <div class="flex items-center gap-1.5 text-sm"><carbon-logo-kubernetes class="text-xl text-#326ce5" /> platform owner cluster</div>
+  <ClusterBox label="platform owner cluster" class="grid grid-rows-[1fr_auto_1fr] gap-y-2">
     <div class="node"><logo-kcp /> kcp</div>
-  </div>
+  </ClusterBox>
   <!-- A "converge" arrow mirrored: from each operator box to kcp.
        top-at / bottom-at put its two starts level with the operator boxes. -->
-  <div class="flex flex-1 self-stretch -scale-x-100 -ml-[33px] -mr-[37px]"><FlowArrow type="converge" :top-at="30" :bottom-at="85" /></div>
+  <div class="flex flex-1 self-stretch -scale-x-100 -ml-[34px] -mr-[38px]"><FlowArrow type="converge" :top-at="28.7" :bottom-at="84.3" /></div>
   <!-- The provider clusters: the operator box takes the left half -->
   <div class="flex flex-col gap-6">
-    <div class="w-64 border border-slate px-4 py-2">
-      <div class="flex items-center gap-1.5 text-sm"><carbon-logo-kubernetes class="text-xl text-#326ce5" /> database provider cluster</div>
+    <ClusterBox label="database provider cluster" class="w-64">
       <div class="node node-sm mt-2 w-1/2">database operator</div>
-    </div>
-    <div class="w-64 border border-slate px-4 py-2">
-      <div class="flex items-center gap-1.5 text-sm"><carbon-logo-kubernetes class="text-xl text-#326ce5" /> certificate provider cluster</div>
+    </ClusterBox>
+    <ClusterBox label="certificate provider cluster" class="w-64">
       <div class="node node-sm mt-2 w-1/2">certificate operator</div>
-    </div>
+    </ClusterBox>
   </div>
-</div>
-
----
-
-# There Are Mechanism To Purposefully Break Tenancy
-
-## For Example a controller can access the resources it owns across tenants
-
-<div class="flex items-center text-base">
-  <!-- kcp. Its label sits in the top left corner without taking up room, and
-       the box has the same padding above and below: that keeps the content in
-       the middle of the box, level with the arrow coming in from the right. -->
-  <div class="relative flex border border-slate pl-5 py-9">
-    <div class="absolute left-4 top-2 text-2xl"><logo-kcp /> kcp</div>
-    <!-- The consumers: label at the top, the database-api box below it in the
-         left half. Two rows of equal height keep the two consumer boxes
-         evenly spread. -->
-    <div class="grid grid-rows-2">
-      <div class="flex items-center py-3">
-        <div class="w-100 border border-blue bg-white px-4 py-2">
-          <div class="text-blue">tenant consumer-a</div>
-          <div class="node node-accent mt-2 w-1/2">database-api<br>object</div>
-        </div>
-      </div>
-      <div class="flex items-center py-3">
-        <div class="w-100 border border-green bg-white px-4 py-2">
-          <div class="text-green">tenant consumer-b</div>
-          <div class="node node-accent mt-2 w-1/2">database-api<br>object</div>
-        </div>
-      </div>
-    </div>
-    <!-- A "diverge" arrow mirrored: from where the provider's arrow arrives to
-         each database-api box. The negative margin lets the arrows reach into
-         the consumer boxes, across the empty right half; top-at / bottom-at put
-         them level with the database-api boxes. With bend the split is done
-         before the arrows enter the consumer boxes. -->
-    <div class="flex flex-none w-[311px] -scale-x-100 -ml-[196px]"><FlowArrow type="diverge" :top-at="30.1" :bottom-at="80.1" :bend="33" color="var(--orange)" /></div>
-  </div>
-  <!-- From the provider to kcp (mirrored, so the tip is on the left) -->
-  <div class="flex flex-1 self-stretch -scale-x-100"><FlowArrow color="var(--orange)" /></div>
-  <div class="node node-accent flex items-center gap-3"><carbon-logo-kubernetes class="flex-none text-4xl text-#326ce5" /><div>database provider <br> controller</div></div>
 </div>
 
 ---
@@ -229,27 +183,74 @@ clickAnimation: fade-in right
   </div>
   <!-- The negative margins let the arrows reach across a cluster box's border
        and padding, up to the box inside it. -->
-  <FlowArrow type="merge" color="var(--blue)" bottom-color="var(--green)" class="min-w-40 -mr-[33px]">single pane<br>of glass</FlowArrow>
+  <FlowArrow type="merge" color="var(--blue)" bottom-color="var(--green)" class="min-w-40 -mr-[34px]">single pane<br>of glass</FlowArrow>
   <!-- The platform owner cluster. The three grid rows (label, kcp, empty) keep
        kcp in the middle of the box, level with the arrow tips. -->
-  <div class="grid grid-rows-[1fr_auto_1fr] gap-y-2 border border-slate px-4 py-2">
-    <div class="flex items-center gap-1.5 text-sm"><carbon-logo-kubernetes class="text-xl text-#326ce5" /> platform owner cluster</div>
+  <ClusterBox label="platform owner cluster" class="grid grid-rows-[1fr_auto_1fr] gap-y-2">
     <div class="node"><logo-kcp /> kcp</div>
-  </div>
+  </ClusterBox>
   <!-- A "converge" arrow mirrored: from each operator box to kcp.
        top-at / bottom-at put its two starts level with the operator boxes. -->
-  <div class="flex flex-1 self-stretch -scale-x-100 -ml-[33px] -mr-[37px]"><FlowArrow type="converge" :top-at="30" :bottom-at="85" /></div>
+  <div class="flex flex-1 self-stretch -scale-x-100 -ml-[34px] -mr-[38px]"><FlowArrow type="converge" :top-at="28.7" :bottom-at="84.3" /></div>
   <!-- The provider clusters: the operator box takes the left half -->
   <div class="flex flex-col gap-6">
-    <div class="w-64 border border-slate px-4 py-2">
-      <div class="flex items-center gap-1.5 text-sm"><carbon-logo-kubernetes class="text-xl text-#326ce5" /> database provider cluster</div>
-      <div class="node node-sm border-crossplane mt-2 w-1/2"><logo-crossplane class="w-[0.6em]" /> crossplane provider-sql</div>
-    </div>
-    <div class="w-64 border border-slate px-4 py-2">
-      <div class="flex items-center gap-1.5 text-sm"><carbon-logo-kubernetes class="text-xl text-#326ce5" /> certificate provider cluster</div>
+    <ClusterBox label="database provider cluster" class="w-64">
+      <!-- Two boxes in the same spot: the database operator from the previous
+           slide is there first, and on click the Crossplane box takes its place.
+           !py-1 makes up for the Crossplane box's thicker border, so that both
+           boxes are the same height and this slide matches the previous one. -->
+      <div class="grid mt-2 w-1/2">
+        <div v-click.hide="1" class="node node-sm col-start-1 row-start-1 self-center">database operator</div>
+        <div v-click="1" class="node node-sm border-crossplane !py-1 col-start-1 row-start-1"><logo-crossplane class="w-[0.6em]" /> crossplane provider-sql</div>
+      </div>
+    </ClusterBox>
+    <ClusterBox label="certificate provider cluster" class="w-64">
       <div class="node node-sm mt-2 w-1/2">certificate operator</div>
-    </div>
+    </ClusterBox>
   </div>
+</div>
+
+---
+
+# There Are Mechanisms To Purposefully Break Tenancy
+
+## For Example a controller can access the resources it owns across tenants
+
+<!-- The two boxes sit together in the middle of the slide; the arrow between
+     them has a fixed length (w-40). -->
+<div class="flex items-center justify-center text-base">
+  <!-- kcp. Its label sits in the top left corner without taking up room, and
+       the box has the same padding above and below: that keeps the content in
+       the middle of the box, level with the arrow coming in from the right. -->
+  <div class="relative flex border border-slate pl-5 py-9">
+    <div class="absolute left-4 top-2 text-2xl"><logo-kcp /> kcp</div>
+    <!-- The consumers: label at the top, the database-api box below it in the
+         left half. Two rows of equal height keep the two consumer boxes
+         evenly spread. -->
+    <div class="grid grid-rows-2">
+      <div class="flex items-center py-2">
+        <div class="w-80 border border-blue bg-white px-4 py-2">
+          <div class="text-blue">tenant consumer-a</div>
+          <div class="node node-md node-accent mt-2 w-1/2">database api<br>object</div>
+        </div>
+      </div>
+      <div class="flex items-center py-2">
+        <div class="w-80 border border-green bg-white px-4 py-2">
+          <div class="text-green">tenant consumer-b</div>
+          <div class="node node-md node-accent mt-2 w-1/2">database api<br>object</div>
+        </div>
+      </div>
+    </div>
+    <!-- A "diverge" arrow mirrored: from where the provider's arrow arrives to
+         each database-api box. The negative margin lets the arrows reach into
+         the consumer boxes, across the empty right half; top-at / bottom-at put
+         them level with the database-api boxes. With bend the split is done
+         before the arrows enter the consumer boxes. -->
+    <div class="flex flex-none w-[271px] -scale-x-100 -ml-[156px]"><FlowArrow type="diverge" :top-at="31.3" :bottom-at="81.3" :bend="38" color="var(--orange)" /></div>
+  </div>
+  <!-- From the provider to kcp (mirrored, so the tip is on the left) -->
+  <div class="flex flex-none w-40 self-stretch -scale-x-100"><FlowArrow color="var(--orange)" /></div>
+  <ClusterBox color="var(--orange)" class="px-[14px] py-2 text-center text-lg leading-[1.2]">database provider <br> controller</ClusterBox>
 </div>
 
 ---
@@ -312,7 +313,7 @@ Using cluster-aware Garbagecollection, fixes to ResourceQuotaController, and met
 
 <FinePrint> We also fixed the bug where deletion of an empty workspace took forever :)</FinePrint>
 
---- #
+---
 
 # Fresh Out Of The Oven: Kubernetes 1.37 features
 
@@ -322,12 +323,11 @@ Using cluster-aware Garbagecollection, fixes to ResourceQuotaController, and met
 
 ---
 
-# Also shipped this year
+# There are many more things, sadly cut for time
 
 - Virtual & Cached Resources (alpha)
 - Per-workspace authentication
 - Cross-shard service accounts
-- Logical cluster migration (alpha)
 - Staging repos/Monorepo
 - kcp-operator
 
@@ -375,7 +375,9 @@ clicks: 1
   </div>
 </div>
 
+<!--
 <FinePrint>kcp-dev/kcp #4191 · #4465 · #4548 · #4410 · #4412</FinePrint>
+-->
 
 <style>
 /* The LogicalCluster rests in shard a, moves over to shard b, rests there and
@@ -414,7 +416,9 @@ Then: use it to rebalance logical clusters across shards
 - **Landed:** other shards start and restart while the root shard is down
 - **Next:** resolve APIExport identities entirely without the root shard
 
+<!--
 <FinePrint>kcp-dev/kcp #4336 (epic) · #4374 · #4496 · #4347</FinePrint>
+-->
 
 ---
 
@@ -427,7 +431,9 @@ Then: use it to rebalance logical clusters across shards
 - **In progress:** several cache servers that replicate to each other
 - **Next:** per-region caches and cache hierarchies
 
+<!--
 <FinePrint>kcp-dev/kcp #3821 (epic) · #4353 (work in progress) · #4055</FinePrint>
+-->
 
 ---
 
@@ -474,7 +480,9 @@ status:
 </div>
 </div>
 
+<!--
 <FinePrint>kcp-dev/kcp #3472 · #4378</FinePrint>
+-->
 
 ---
 
@@ -501,14 +509,15 @@ status:
 </div>
 </div>
 
+<!--
 <FinePrint>kcp-dev/kcp #4397</FinePrint>
+-->
 
 ---
 layout: section
 ---
 
 # Moonshot: <br> ~100 KiB per workspace [#4402](https://github.com/kcp-dev/kcp/issues/4402)
-
 
 ---
 layout: two-cols

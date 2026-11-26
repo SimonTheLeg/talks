@@ -410,6 +410,44 @@ layout: section
 
 ---
 
+# Roadmap: Multi Region
+
+<div class="flex items-center justify-center gap-2 text-base">
+  <!-- A region: the same dotted box as for clusters, with the region's flag
+       on the corner in place of a logo. Inside, the kcp shard with its cache
+       server below it. -->
+  <ClusterBox class="w-72 pb-7">
+    <template #logo><span class="text-4xl leading-none">🇪🇺</span></template>
+    <div class="pl-3 text-xl">EU</div>
+    <div class="flex flex-col items-center gap-5 mt-4">
+      <div class="node"><logo-kcp /> shard-eu-1</div>
+      <div class="node node-md">cache-server-eu</div>
+    </div>
+  </ClusterBox>
+  <!-- Between the regions. The wrapper is as tall as the region boxes and
+       sets how far apart they are. -->
+  <div class="relative flex w-52 self-stretch">
+    <!-- "The big pond": fades to the background on click 1 -->
+    <div class="flex flex-1 text-xl transition-opacity duration-500" :class="{ 'opacity-30': $clicks >= 1 }"><FlowArrow type="both">the big pond 🌊</FlowArrow></div>
+    <!-- On click 1: an arrow from cache server to cache server. It reaches
+         70px into each region box, up to the cache servers, and sits 42px
+         above the bottom of the region boxes, level with them. -->
+    <div v-click="1" class="absolute flex left-[-70px] right-[-70px] bottom-[42px] h-4"><FlowArrow type="both" /></div>
+  </div>
+  <ClusterBox class="w-72 pb-7">
+    <template #logo><span class="text-4xl leading-none">🇺🇸</span></template>
+    <div class="pl-3 text-xl">US</div>
+    <div class="flex flex-col items-center gap-5 mt-4">
+      <div class="node"><logo-kcp /> shard-us-1</div>
+      <div class="node node-md">cache-server-us</div>
+    </div>
+  </ClusterBox>
+</div>
+
+
+
+---
+
 # Roadmap: De-Root’ing
 
 ## Self-contained workspaces
@@ -439,16 +477,140 @@ layout: section
 -->
 
 ---
+clicks: 4
+---
 
 # Roadmap: Capacity-Aware Placement
 
-- **Today:** a new workspace lands on a random shard
-- **Landed:** shards can be cordoned, and full shards are skipped
-- **Next:** the scheduler knows how many logical clusters each shard holds, so fresh shards fill up first
-- **Next:** shard heartbeats: an offline shard turns `NotReady` and gets no new workspaces
+<!--
+  This diagram is taller than the usual content area and runs on into the
+  slide's bottom margin. It is narrow enough to pass between the kcp mark on
+  the left and the page number on the right.
+
+  What happens on the slide (`clicks: 4` above gives it its four clicks):
+    start    the user, the front-proxy next to a still unnamed box, shards a
+             and b, all still empty
+    click 1  four LogicalClusters arrive one after the other: a, b, b, a
+    click 2  shard c appears, together with the arrow to it
+    click 3  the unnamed box gets its name: scheduler
+    click 4  four more arrive: c, c, a, b
+
+  Every LogicalCluster sits in its final place in a shard from the start, but
+  is invisible. `go` plays its journey there (see the style block below);
+  `done` shows it in place without the journey. The first four get `go` on
+  click 1 and `done` afterwards; the last four get `go` on click 4.
+-->
+<div class="flex flex-col items-center text-base">
+  <!-- Top: the user, and below them what they talk to -->
+  <div class="actor"><carbon-user /> User</div>
+  <FlowArrow vertical class="!min-h-10 my-1" />
+  <!-- One box split into two: the second part overlaps the first by its
+       border, so the line between them stays thin. -->
+  <div class="flex">
+    <div class="node node-md">front-proxy</div>
+    <!-- The box is there from the start; only its text waits for click 3 -->
+    <div class="node node-md -ml-px"><span v-click="3">scheduler</span></div>
+  </div>
+  <!-- The fan of arrows and the shards share one wrapper, which makes the fan
+       as wide as the row of shards. mx-28 takes half a shard (w-56) off each
+       side, so its ends are above the middle of the shards. The third arrow
+       only exists once shard c does. -->
+  <div class="flex flex-col">
+    <FlowArrow type="fan" :to="$clicks >= 2 ? [0, 50, 100] : [0, 50]" class="!min-h-19 mx-28 mb-1" />
+  <!-- Bottom: the shards. `--delay` is when a LogicalCluster sets off after
+       the click, which gives the order within each group of four. -->
+  <div class="flex gap-10">
+    <ClusterBox label="kcp shard a" class="w-56 pb-2">
+      <template #logo><logo-kcp /></template>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="node node-md node-accent lc in-a slot-1" :class="{ go: $clicks === 1, done: $clicks > 1 }" style="--delay: 0s">LogicalCluster</div>
+        <div class="node node-md node-accent lc in-a slot-2" :class="{ go: $clicks === 1, done: $clicks > 1 }" style="--delay: 4.8s">LogicalCluster</div>
+        <div class="node node-md node-accent lc in-a slot-3" :class="{ go: $clicks >= 4 }" style="--delay: 3.2s">LogicalCluster</div>
+      </div>
+    </ClusterBox>
+    <ClusterBox label="kcp shard b" class="w-56 pb-2">
+      <template #logo><logo-kcp /></template>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="node node-md node-accent lc in-b slot-1" :class="{ go: $clicks === 1, done: $clicks > 1 }" style="--delay: 1.6s">LogicalCluster</div>
+        <div class="node node-md node-accent lc in-b slot-2" :class="{ go: $clicks === 1, done: $clicks > 1 }" style="--delay: 3.2s">LogicalCluster</div>
+        <div class="node node-md node-accent lc in-b slot-3" :class="{ go: $clicks >= 4 }" style="--delay: 4.8s">LogicalCluster</div>
+      </div>
+    </ClusterBox>
+    <ClusterBox v-click="2" label="kcp shard c" class="w-56 pb-2">
+      <template #logo><logo-kcp /></template>
+      <div class="flex flex-col gap-1.5 mt-2">
+        <div class="node node-md node-accent lc in-c slot-1" :class="{ go: $clicks >= 4 }" style="--delay: 0s">LogicalCluster</div>
+        <div class="node node-md node-accent lc in-c slot-2" :class="{ go: $clicks >= 4 }" style="--delay: 1.6s">LogicalCluster</div>
+      </div>
+    </ClusterBox>
+  </div>
+  </div>
+</div>
+
+<style>
+/*
+ * The journey of a LogicalCluster, written as how far it is from its final
+ * place: it appears over the user's arrow, goes down through the front-proxy
+ * to where the arrows split, follows the arrow to its shard and drops into
+ * its slot.
+ *
+ * The distances depend on the sizes used in the diagram above:
+ *   --ox   sideways from the middle of the slide to the shard: one shard
+ *          (w-56 = 224px) plus the gap between shards (gap-10 = 40px)
+ *   --oy   up to the middle of the user's arrow
+ *   --fy   up to where the arrows split (the bottom of the front-proxy)
+ *   --ty   up to the tip of the shard's arrow
+ *   --drop how much lower a slot is than the first one: a LogicalCluster
+ *          (39.6px) plus the gap between two (gap-1.5 = 6px)
+ */
+.lc {
+  --drop: 0px;
+  --oy: calc(-201.4px - var(--drop));
+  --fy: calc(-137.8px - var(--drop));
+  --ty: calc(-61.8px - var(--drop));
+  opacity: 0;
+}
+
+.in-a { --ox: 264px; }
+.in-b { --ox: 0px; }
+.in-c { --ox: -264px; }
+.slot-2 { --drop: 45.6px; }
+.slot-3 { --drop: 91.2px; }
+
+.lc.done {
+  opacity: 1;
+}
+
+.lc.go {
+  animation: place 1.5s linear var(--delay) both;
+}
+
+/* Between 22% and 78% the three points in the middle trace the curve of the
+   arrow, which leaves straight down and arrives straight down. */
+@keyframes place {
+  0%   { opacity: 0; transform: translate(var(--ox), var(--oy)); }
+  8%   { opacity: 1; transform: translate(var(--ox), var(--oy)); }
+  22%  { transform: translate(var(--ox), var(--fy)); }
+  36%  { transform: translate(calc(var(--ox) * 0.844), calc(var(--fy) + (var(--ty) - var(--fy)) * 0.311)); }
+  50%  { transform: translate(calc(var(--ox) * 0.5), calc(var(--fy) + (var(--ty) - var(--fy)) * 0.5)); }
+  64%  { transform: translate(calc(var(--ox) * 0.156), calc(var(--fy) + (var(--ty) - var(--fy)) * 0.689)); }
+  78%  { transform: translate(0, var(--ty)); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+</style>
 
 <!--
 <FinePrint>kcp-dev/kcp #4371 · #4378 · #4256 · #4336 · platform-mesh/backlog #333</FinePrint>
+-->
+
+<!--
+Today: a new workspace lands on a random shard
+
+Landed: shards can be cordoned, and full shards are skipped
+
+Next: the scheduler knows how many logical clusters each shard holds, so fresh shards fill up first
+
+Next: shard heartbeats: an offline shard turns NotReady and gets no new workspaces
 -->
 
 ---
@@ -486,6 +648,31 @@ status:
 <!--
 <FinePrint>kcp-dev/kcp #3472 · #4378</FinePrint>
 -->
+
+---
+
+# Roadmap: kcp To kcp Meshing
+
+<!-- Order of appearance: both kcps, their users and the database provider in
+     company b are there from the start. On click 1 the "meshing" arrow appears
+     and, at the same moment, the database provider shows up in company a. -->
+<div class="flex items-center justify-center gap-5 text-base">
+  <div class="actor text-blue"><carbon-user /> Member of company a</div>
+  <!-- The two kcps: the same dotted box as for clusters, with the kcp logo.
+       Both have the same content, so they are the same size; in company a the
+       database provider is only shown from click 1 on. -->
+  <ClusterBox label="kcp company a" color="var(--blue)" class="w-64 pb-10">
+    <template #logo><logo-kcp /></template>
+    <div v-click="1" class="node node-md node-accent mt-8 mx-auto w-fit">database provider</div>
+  </ClusterBox>
+  <!-- The negative margin brings the arrow close to the two boxes. -->
+  <FlowArrow v-click="1" type="both" class="-mx-3">meshing</FlowArrow>
+  <ClusterBox label="kcp company b" color="var(--green)" class="w-64 pb-10">
+    <template #logo><logo-kcp /></template>
+    <div class="node node-md node-accent mt-8 mx-auto w-fit">database provider</div>
+  </ClusterBox>
+  <div class="actor text-green"><carbon-user /> Member of company b</div>
+</div>
 
 ---
 

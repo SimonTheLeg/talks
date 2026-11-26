@@ -14,6 +14,12 @@
   <FlowArrow color="#4d73ae" />      any CSS colour
   <FlowArrow type="converge" color="var(--blue)" bottom-color="var(--green)" />
 
+  <FlowArrow type="fan" />           from one start at the top down to several
+                                     ends at the bottom. `to` says where they
+                                     are, in percent of the arrow's width
+                                     (default: left edge, middle, right edge):
+  <FlowArrow type="fan" :to="[0, 50, 100]" />
+
   For merge / converge, `top-at` and `bottom-at` say where the two lines begin,
   in percent of the arrow's height (default 22 and 78). Use them when the two
   things on the left are not evenly spread:
@@ -32,14 +38,15 @@
 -->
 <script setup lang="ts">
 const props = withDefaults(defineProps<{
-  type?: 'right' | 'both' | 'merge' | 'converge' | 'diverge'
+  type?: 'right' | 'both' | 'merge' | 'converge' | 'diverge' | 'fan'
   color?: string
   bottomColor?: string
   topAt?: number
   bottomAt?: number
   bend?: number
   vertical?: boolean
-}>(), { type: 'right', topAt: 22, bottomAt: 78, bend: 100 })
+  to?: number[]
+}>(), { type: 'right', topAt: 22, bottomAt: 78, bend: 100, to: () => [0, 50, 100] })
 
 // converge: each line is drawn in its own half of the box (the lower one
 // mirrored). This is where the line starts, as a fraction of that half.
@@ -66,7 +73,7 @@ function halfStart(half: 'top' | 'bottom') {
     </div>
     <span v-if="$slots.default" class="flow-arrow-label"><slot /></span>
   </div>
-  <div v-else class="flow-arrow" :class="[`flow-arrow-${type}`, { 'flow-arrow-vertical': vertical }]" :style="color && type !== 'merge' ? { color } : undefined">
+  <div v-else class="flow-arrow" :class="[`flow-arrow-${type}`, { 'flow-arrow-vertical': vertical || type === 'fan' }]" :style="color && type !== 'merge' ? { color } : undefined">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <template v-if="type === 'merge'">
         <path :d="`M0 ${topAt} C55 ${topAt} 45 50 100 50`" :style="color ? { stroke: color } : undefined" />
@@ -76,10 +83,19 @@ function halfStart(half: 'top' | 'bottom') {
         <path :d="`M0 50 C${bend / 2} 50 ${bend / 2} ${topAt} ${bend} ${topAt} H100`" />
         <path :d="`M0 50 C${bend / 2} 50 ${bend / 2} ${bottomAt} ${bend} ${bottomAt} H100`" :style="bottomColor ? { stroke: bottomColor } : undefined" />
       </template>
+      <!-- fan: every line leaves the start going straight down and also
+           arrives going straight down, so plain downward heads fit -->
+      <template v-else-if="type === 'fan'">
+        <path v-for="x in to" :key="x" :d="`M50 0 C50 55 ${x} 45 ${x} 100`" />
+      </template>
       <path v-else :d="vertical ? 'M50 0 V100' : 'M0 50 H100'" />
     </svg>
+    <!-- fan: one head at the end of each line -->
+    <template v-if="type === 'fan'">
+      <i v-for="x in to" :key="x" class="flow-arrow-head flow-arrow-head-end" :style="{ left: `${x}%` }" />
+    </template>
     <!-- diverge: one head at the end of each of the two lines -->
-    <template v-if="type === 'diverge'">
+    <template v-else-if="type === 'diverge'">
       <i class="flow-arrow-head flow-arrow-head-end" :style="{ top: `${topAt}%` }" />
       <i class="flow-arrow-head flow-arrow-head-end" :style="{ top: `${bottomAt}%`, background: bottomColor }" />
     </template>

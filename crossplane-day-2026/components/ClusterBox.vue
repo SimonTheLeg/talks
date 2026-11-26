@@ -8,6 +8,12 @@
   <ClusterBox color="var(--orange)">anything</ClusterBox>   line colour (default: grey)
   <ClusterBox :logo-at="1">anything</ClusterBox>            the logo appears on click 1
 
+  Another logo in place of the Kubernetes one:
+  <ClusterBox label="kcp company a">
+    <template #logo><logo-kcp /></template>
+    anything
+  </ClusterBox>
+
   Size, padding and the layout of the content are set with classes, as on any
   other element: <ClusterBox class="w-64 px-6 text-center">
 
@@ -24,8 +30,16 @@ defineProps<{
 
 <template>
   <div class="cluster-box" :style="color ? { borderColor: color } : undefined">
-    <carbon-logo-kubernetes v-if="logoAt == null" class="cluster-box-logo" />
-    <carbon-logo-kubernetes v-else v-click="logoAt" class="cluster-box-logo" />
+    <div v-if="logoAt == null" class="cluster-box-logo">
+      <slot name="logo">
+        <carbon-logo-kubernetes />
+      </slot>
+    </div>
+    <div v-else v-click="logoAt" class="cluster-box-logo">
+      <slot name="logo">
+        <carbon-logo-kubernetes />
+      </slot>
+    </div>
     <div v-if="label" class="cluster-box-label">
       {{ label }}
     </div>
@@ -47,11 +61,12 @@ defineProps<{
   position: absolute;
   left: -1px;
   top: -1px;
+  display: flex; /* exactly as large as the logo inside */
   font-size: 30px;
   color: #326ce5;
   transform: translate(-50%, -50%);
-  /* The wheel in the logo is a cut-out. A white disc behind it, a little
-     smaller than the logo, keeps the dotted line from showing through. */
+  /* The wheel in the Kubernetes logo is a cut-out. A white disc behind the
+     logo, a little smaller than it, keeps the dotted line from showing through. */
   background: radial-gradient(circle closest-side, #fff 72%, transparent 74%);
 }
 

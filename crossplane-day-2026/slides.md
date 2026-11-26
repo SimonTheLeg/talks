@@ -416,10 +416,9 @@ layout: section
   <!-- A region: the same dotted box as for clusters, with the region's flag
        on the corner in place of a logo. Inside, the kcp shard with its cache
        server below it. -->
-  <ClusterBox class="w-72 pb-7">
+  <ClusterBox class="w-72 py-7">
     <template #logo><span class="text-4xl leading-none">🇪🇺</span></template>
-    <div class="pl-3 text-xl">EU</div>
-    <div class="flex flex-col items-center gap-5 mt-4">
+    <div class="flex flex-col items-center gap-5">
       <div class="node"><logo-kcp /> shard-eu-1</div>
       <div class="node node-md">cache-server-eu</div>
     </div>
@@ -434,47 +433,15 @@ layout: section
          above the bottom of the region boxes, level with them. -->
     <div v-click="1" class="absolute flex left-[-70px] right-[-70px] bottom-[42px] h-4"><FlowArrow type="both" /></div>
   </div>
-  <ClusterBox class="w-72 pb-7">
+  <ClusterBox class="w-72 py-7">
     <template #logo><span class="text-4xl leading-none">🇺🇸</span></template>
-    <div class="pl-3 text-xl">US</div>
-    <div class="flex flex-col items-center gap-5 mt-4">
+    <div class="flex flex-col items-center gap-5">
       <div class="node"><logo-kcp /> shard-us-1</div>
       <div class="node node-md">cache-server-us</div>
     </div>
   </ClusterBox>
 </div>
 
-
-
----
-
-# Roadmap: De-Root’ing
-
-## Self-contained workspaces
-
-- **Goal:** the root shard stops being a single point of failure
-- **Landed:** shards register in an admin workspace instead of the root workspace
-- **Landed:** other shards start and restart while the root shard is down
-- **Next:** resolve APIExport identities entirely without the root shard
-
-<!--
-<FinePrint>kcp-dev/kcp #4336 (epic) · #4374 · #4496 · #4347</FinePrint>
--->
-
----
-
-# Roadmap: Distributed Cache
-
-## Replication, regional reads
-
-- **Today:** one cache server for all shards: a single point of failure and a scaling ceiling
-- **Landed:** external store for the cache server, HA setup in kcp-operator
-- **In progress:** several cache servers that replicate to each other
-- **Next:** per-region caches and cache hierarchies
-
-<!--
-<FinePrint>kcp-dev/kcp #3821 (epic) · #4353 (work in progress) · #4055</FinePrint>
--->
 
 ---
 clicks: 4
@@ -615,42 +582,6 @@ Next: shard heartbeats: an offline shard turns NotReady and gets no new workspac
 
 ---
 
-# Roadmap: Capacity Control
-
-## Soft and hard shard limits
-
-<div class="grid grid-cols-[3fr_2fr] gap-10 items-center">
-<div>
-
-- **Why:** a shard with too many workspaces becomes unusable, and recovery means deleting from etcd by hand
-- **Landed:** soft and hard workspace limits per shard
-- **Effect:** once every shard is at its hard limit, new workspaces stay `Unschedulable`
-
-</div>
-<div>
-
-```yaml
-kind: Shard
-spec:
-  resourceLimits:
-    soft:
-      workspaces: "10"
-    hard:
-      workspaces: "20"
-status:
-  used:
-    workspaces: "20"
-```
-
-</div>
-</div>
-
-<!--
-<FinePrint>kcp-dev/kcp #3472 · #4378</FinePrint>
--->
-
----
-
 # Roadmap: kcp To kcp Meshing
 
 <!-- Order of appearance: both kcps, their users and the database provider in
@@ -674,6 +605,8 @@ status:
   <div class="actor text-green"><carbon-user /> Member of company b</div>
 </div>
 
+
+<!-- skip this slide for now
 ---
 
 # Conceptual Phase
@@ -699,8 +632,8 @@ status:
 </div>
 </div>
 
-<!--
 <FinePrint>kcp-dev/kcp #4397</FinePrint>
+
 -->
 
 ---

@@ -395,12 +395,12 @@ Then: use it to rebalance logical clusters across shards
 
 ---
 
-# There Are Many More Things, Sadly Cut For Time
+# Cut For Time
 
-- Virtual- & Cached Resources (alpha)
 - Per-workspace authentication
-- Cross-shard service accounts
 - kcp-operator
+- Virtual- & Cached Resources (alpha)
+- Cross-shard service accounts
 
 ---
 layout: section
@@ -412,6 +412,10 @@ layout: section
 
 # Roadmap: Multi Region
 
+<!-- Order of appearance: the two regions with their shards are there from the
+     start, then
+       click 1  the two cache servers
+       click 2  the arrow between the cache servers; "the big pond" fades -->
 <div class="flex items-center justify-center gap-2 text-base">
   <!-- A region: the same dotted box as for clusters, with the region's flag
        on the corner in place of a logo. Inside, the kcp shard with its cache
@@ -420,24 +424,24 @@ layout: section
     <template #logo><span class="text-4xl leading-none">🇪🇺</span></template>
     <div class="flex flex-col items-center gap-5">
       <div class="node"><logo-kcp /> shard-eu-1</div>
-      <div class="node node-md">cache-server-eu</div>
+      <div v-click="1" class="node node-md">cache-server-eu</div>
     </div>
   </ClusterBox>
   <!-- Between the regions. The wrapper is as tall as the region boxes and
        sets how far apart they are. -->
   <div class="relative flex w-52 self-stretch">
-    <!-- "The big pond": fades to the background on click 1 -->
-    <div class="flex flex-1 text-xl transition-opacity duration-500" :class="{ 'opacity-30': $clicks >= 1 }"><FlowArrow type="both">the big pond 🌊</FlowArrow></div>
-    <!-- On click 1: an arrow from cache server to cache server. It reaches
+    <!-- "The big pond": fades to the background on click 2 -->
+    <div class="flex flex-1 text-xl transition-opacity duration-500" :class="{ 'opacity-30': $clicks >= 2 }"><FlowArrow type="both">the big pond 🌊</FlowArrow></div>
+    <!-- On click 2: an arrow from cache server to cache server. It reaches
          70px into each region box, up to the cache servers, and sits 42px
          above the bottom of the region boxes, level with them. -->
-    <div v-click="1" class="absolute flex left-[-70px] right-[-70px] bottom-[42px] h-4"><FlowArrow type="both" /></div>
+    <div v-click="2" class="absolute flex left-[-70px] right-[-70px] bottom-[42px] h-4"><FlowArrow type="both" /></div>
   </div>
   <ClusterBox class="w-72 py-7">
     <template #logo><span class="text-4xl leading-none">🇺🇸</span></template>
     <div class="flex flex-col items-center gap-5">
       <div class="node"><logo-kcp /> shard-us-1</div>
-      <div class="node node-md">cache-server-us</div>
+      <div v-click="1" class="node node-md">cache-server-us</div>
     </div>
   </ClusterBox>
 </div>
@@ -471,9 +475,11 @@ clicks: 4
   <!-- Top: the user, and below them what they talk to -->
   <div class="actor"><carbon-user /> User</div>
   <FlowArrow vertical class="!min-h-10 my-1" />
-  <!-- One box split into two: the second part overlaps the first by its
-       border, so the line between them stays thin. -->
-  <div class="flex">
+  <!-- One box split into two halves of the same width (two equal grid
+       columns), so the line between them is in the middle, where the arrows
+       meet. The second half overlaps the first by its border, which keeps
+       that line thin. -->
+  <div class="grid grid-cols-2">
     <div class="node node-md">front-proxy</div>
     <!-- The box is there from the start; only its text waits for click 3 -->
     <div class="node node-md -ml-px"><span v-click="3">scheduler</span></div>
